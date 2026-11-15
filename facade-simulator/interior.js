@@ -19,7 +19,7 @@ const ROOMS = [
       { k: 'pass', a: [3.64, 3.49], b: [4.5, 3.49], name: '階段（下り）' },
       { k: 'pass', a: [6.41, 3.49], b: [7.28, 3.49], name: '階段（上り）' },
       { k: 'closet', a: [0.08, 3.8], b: [1.74, 3.8], name: '収納' },
-      { k: 'shelf', a: [6.44, 0.5], b: [7.23, 0.5], name: '収納（扉なし・可動棚）', depth: 0.45, h: 2.2 },
+      { k: 'shelf', a: [6.44, 0.5], b: [7.23, 0.5], name: '収納（扉なし・可動棚）', depth: 0.45, h: 2.2, zone: 'kitchen' },
       // テレビ横：北の壁から出る袖壁（冷蔵庫との間仕切り）と、その西面に棚柱を付けた扉なしの可動棚（収納・小）。2階造作・設備図より
       { k: 'fin', a: [3.59, 0], b: [3.68, 0], depth: 0.7, name: 'テレビ横の袖壁' },
       // DK側（南面）の壁 side は図面になく、施主が追加を検討中のもの（rs.rackWall で切り替え）。壁は袖壁の先端に揃え、その分だけ棚の奥行を詰める
@@ -30,18 +30,23 @@ const ROOMS = [
       { type: 'backcounter', x: 5.48, z: 0.23, rot: 0 },
       { type: 'fridge', x: 4.2, z: 0.344, rot: 0 }, // 幅60×奥行64.8×高さ185cm、北の壁から2cm
     ],
-    // LDK の東に続く水回り（2026.11.10 の平面図・2階造作・設備図より）。仕上げは LDK と共通、浴室だけユニットバスの色で固定。
+    // 床を LDK と別にできる場所（rs.zoneFloor[id]、なければ LDK の床）。キッチンはキッチンの西端（x=4.645）から北の壁へ垂直に切り、キッチンの下まで含める
+    floorZones: [
+      { id: 'wet', name: '水回り（LDKのドアの向こう）' },
+      { id: 'kitchen', name: 'キッチン', poly: [[4.645, 0], [6.39, 0], [6.39, 0.5], [7.28, 0.5], [7.28, 2.49], [4.645, 2.49]] },
+    ],
+    // LDK の東に続く水回り（2026.11.10 の平面図・2階造作・設備図より）。壁・天井・ドアは LDK と共通、床は floorZones の wet、浴室だけユニットバスの色で固定。
     // gap は隣の部分の側で戸や開口を作っている穴（こちらの側には何も置かない）
     annex: [
-      { id: 'toilet', name: 'トイレ', poly: [[7.28, 0], [8.19, 0], [8.19, 1.62], [7.28, 1.62]],
+      { id: 'toilet', name: 'トイレ', zone: 'wet', poly: [[7.28, 0], [8.19, 0], [8.19, 1.62], [7.28, 1.62]],
         open: [{ k: 'door', a: [7.37, 1.62], b: [8.12, 1.62], name: 'トイレの戸' }],
         fix: [{ t: 'toilet', x: 7.735, z: 0.36, rot: 0 }, { t: 'handwash', x: 7.39, z: 1.07, rot: 90 }, { t: 'board', x: 7.735, z: 0.15, rot: 0, w: 0.796, d: 0.3, y: 1.7 }],
         lights: [[7.735, 1.0]] },
-      { id: 'hall', name: '廊下・洗面台', poly: [[7.28, 1.62], [8.19, 1.62], [8.19, 2.62], [8.33, 2.62], [8.33, 4.4], [7.28, 4.4]],
+      { id: 'hall', name: '廊下・洗面台', zone: 'wet', poly: [[7.28, 1.62], [8.19, 1.62], [8.19, 2.62], [8.33, 2.62], [8.33, 4.4], [7.28, 4.4]],
         open: [{ k: 'gap', a: [7.28, 1.77], b: [7.28, 3.41] }, { k: 'gap', a: [7.37, 1.62], b: [8.12, 1.62] }, { k: 'gap', a: [8.33, 2.75], b: [8.33, 3.64] }],
         fix: [{ t: 'vanity', x: 7.73, z: 4.15, rot: 180 }],
         lights: [[7.73, 2.3], [7.78, 3.55]] },
-      { id: 'wash', name: '洗面所（脱衣室）', poly: [[8.19, 1.82], [10.01, 1.82], [10.01, 4.4], [8.33, 4.4], [8.33, 2.62], [8.19, 2.62]],
+      { id: 'wash', name: '洗面所（脱衣室）', zone: 'wet', poly: [[8.19, 1.82], [10.01, 1.82], [10.01, 4.4], [8.33, 4.4], [8.33, 2.62], [8.19, 2.62]],
         open: [{ k: 'gap', a: [8.52, 1.82], b: [9.27, 1.82] }, { k: 'gap', a: [8.33, 2.75], b: [8.33, 3.64] }],
         // 洗濯機＋乾太くん（専用架台 H1380）、棚仕様Ⓒ（枕棚＋パイプ）を東と南に。東の棚の北端は垂れ壁（下端 H1600）
         fix: [{ t: 'washer', x: 9.66, z: 2.25, rot: 270 }, { t: 'pipeShelf', x: 9.785, z: 3.605, rot: 270, w: 1.59 }, { t: 'pipeShelf', x: 8.945, z: 4.175, rot: 180, w: 1.23 },
@@ -115,7 +120,12 @@ const MYFLOOR = [
   ['15', 'メープル柄（ブラック）', '#3b352f'], ['16', 'エルム柄（ブラウン）', '#aa9073'], ['17', 'オーク柄（エクリュ）', '#c4ae8c'],
   ['18', 'チェスナット柄（グレー）', '#aca18f'], ['19', 'チェスナット柄（ダーク）', '#7f6c59'],
 ].map(([c, name, hex]) => ({ id: `my-m${c}`, code: `M${c}`, name: `MYフロア ${name}`, hex, img: `interior/floor/my-m${c}.jpg`, pw: 0.303, pl: 1.818, series: 'myfloor' }));
-FLOORS.push(...TRINITY, ...MYFLOOR);
+// Panasonic イエリアフロア セレクト 石目柄（艶消し）YN84（12mm厚・303×1,818mm、606mm ごとに V 溝）。写真はカタログ（0102_D1521_0057）の1枚分の写真。
+// LDK の床の一覧には出さず、水回り・キッチンの床（floorZones）だけで選ぶ
+const STONE = [['SW', 'ディベスコホワイト柄', '#efebe4'], ['SA', 'カルカッタホワイト柄', '#e5e2da'], ['SX', 'ホワイトオニキス柄', '#ece9e0'],
+  ['SG', 'グレイッシュセルベ柄', '#c9bbaa'], ['SF', 'フィオリートベージュ柄', '#faecdb'], ['SC', 'チェッボグレー柄', '#bdb3ad'],
+].map(([c, name, hex]) => ({ id: `yn84-${c.toLowerCase()}`, code: `YN84-${c}`, name: `石目柄 ${name}`, hex, img: `interior/floor/yn84-${c.toLowerCase()}.jpg`, pw: 0.303, pl: 1.818, rough: 0.8, series: 'stone' }));
+FLOORS.push(...TRINITY, ...MYFLOOR, ...STONE);
 const FLOOR_SERIES = [['trinity', 'DAIKEN トリニティ（YN7701）', '¥14,280/㎡・178×1,818mm'], ['myfloor', 'MYフロア', '303mm幅として表示'], ['basic', '色だけ（簡易表示）', '']];
 // 室内ドア・収納扉：Panasonic ieria（イエリア）の色柄。img はカタログの色見本（約36cm幅の部分として貼る）
 const DOOR_SERIES = [['std', 'ieria スタンダード', '8色'], ['sel', 'ieria セレクト', '11色']];
@@ -726,7 +736,7 @@ export function createInterior(root, { onPlan } = {}) {
     sun.position.set(0.6, 10, 1.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 0.5, far: 30 });
     sun.shadow.bias = -0.0005; scene.add(hemi, sun, sun.target, amb);
     const roomG = new THREE.Group(); scene.add(roomG);
-    let rs, wallMeshes = [], annexWalls = [], floorMesh, itemObjs = [], lightObjs = [], selected = null;
+    let rs, wallMeshes = [], annexWalls = [], zoneMeshes = [], floorMesh, itemObjs = [], lightObjs = [], selected = null;
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), std({ color: '#d7d5d0', roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.03; ground.receiveShadow = true; scene.add(ground);
     const mats = { wall: std({ roughness: 0.92 }), accent: std({ roughness: 0.92 }), floor: std({ roughness: 0.55 }), ceiling: std({ roughness: 0.95, side: THREE.BackSide }), door: std({ roughness: 0.55 }), dframe: std({ roughness: 0.5 }), knob: std({}),
       glass: std({ color: '#cfe3f2', emissive: '#bcd9f0', emissiveIntensity: 0.7, roughness: 0.1 }), frame: std({ color: '#f4f4f2', roughness: 0.45 }) /* 窓枠（室内側）は白。外観のサッシ色とは連動しない */, base: std({ color: '#ffffff', roughness: 0.6 }) };
@@ -738,10 +748,18 @@ export function createInterior(root, { onPlan } = {}) {
       const c = colorOf(list, id), k = c.tex || defTex;
       mat.map = tex(k === 'plank' && list === WALLPAPER ? 'wood' : k); mat.color.set(c.hex); mat.needsUpdate = true;
     }
+    // 床の形（UV は m 単位の平面座標。床材の柄が部屋をまたいでもつながる）
+    function floorGeo(poly) {
+      const fg = new THREE.ShapeGeometry(new THREE.Shape(poly.map(([x, z]) => new THREE.Vector2(x, -z)))); fg.rotateX(-Math.PI / 2);
+      const uv = fg.attributes.uv, pos = fg.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i), pos.getZ(i));
+      return fg;
+    }
     function buildRoom() {
       rs = roomsOf(side)[room.id];
-      roomG.clear(); wallMeshes = []; annexWalls = []; itemObjs = []; lightObjs = []; selected = null; selBox.visible = false;
+      roomG.clear(); wallMeshes = []; annexWalls = []; zoneMeshes = []; itemObjs = []; lightObjs = []; selected = null; selBox.visible = false;
       floorMesh = buildPart(room, ed, true);
+      // LDK の中の床の切り替え（キッチンなど）は、LDK の床の上に重ねて貼る
+      for (const z of room.floorZones || []) if (z.poly) { const m = new THREE.Mesh(floorGeo(z.poly), mats.floor); m.position.y = 0.002; m.receiveShadow = true; roomG.add(m); zoneMeshes.push({ zone: z.id, mesh: m, overlay: true }); }
       // 天窓
       if (room.skylight) { const s = room.skylight; const m = new THREE.Mesh(new THREE.PlaneGeometry(s.x1 - s.x0, s.z1 - s.z0), mats.glass); m.rotation.x = Math.PI / 2; m.position.set((s.x0 + s.x1) / 2, CH - 0.002, (s.z0 + s.z1) / 2); roomG.add(m); }
       for (const p of room.annex || []) {
@@ -756,11 +774,9 @@ export function createInterior(root, { onPlan } = {}) {
     }
     // 床・天井・壁（窓・ドア・収納付き）。main は部屋そのもの（アクセントクロス・壁付け器具の対象）、それ以外は隣に付けた水回り。床のメッシュを返す
     function buildPart(part, eds, main) {
-      const unit = !!part.unit;
-      const shape = new THREE.Shape(part.poly.map(([x, z]) => new THREE.Vector2(x, -z)));
-      const fg = new THREE.ShapeGeometry(shape); fg.rotateX(-Math.PI / 2);
-      { const uv = fg.attributes.uv, pos = fg.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i), pos.getZ(i)); }
+      const unit = !!part.unit, fg = floorGeo(part.poly);
       const floor = new THREE.Mesh(fg, unit ? WET.ubFloor : mats.floor); floor.receiveShadow = true; floor.userData.kind = 'floor'; roomG.add(floor);
+      if (part.zone) zoneMeshes.push({ zone: part.zone, mesh: floor });
       const cg = fg.clone(); cg.translate(0, CH, 0); // 天井は裏面を描く（室内からだけ見える）
       const ceil = new THREE.Mesh(cg, unit ? WET.ubCeil : mats.ceiling); ceil.userData.kind = 'ceiling'; roomG.add(ceil); ceil.receiveShadow = true;
       for (const e of eds) {
@@ -811,6 +827,7 @@ export function createInterior(root, { onPlan } = {}) {
             for (const x of [-w / 2 - 0.005, w / 2 + 0.005]) box(g, 0.01, H, D, x, H / 2, zc, mats.wall, false);
             box(g, w, 0.01, D, 0, H + 0.005, zc, mats.wall, false);
             const fl = box(g, w, 0.004, D, 0, 0.002, zc, mats.floor, false); meterUV(fl.geometry, w, D); fl.receiveShadow = true;
+            if (o.zone) zoneMeshes.push({ zone: o.zone, mesh: fl });
             if (o.rod) {
               box(g, w - 0.01, 0.02, 0.4, 0, 1.7, -(D - 0.2) * sz, sh);
               box(g, w - 0.02, 0.025, 0.025, 0, 1.62, -(D / 2) * sz, MAT.metal, false);
@@ -894,7 +911,7 @@ export function createInterior(root, { onPlan } = {}) {
     }
     function applyMats() {
       applySurface(mats.wall, WALLPAPER, rs.wall, 'paper'); applySurface(mats.accent, WALLPAPER, rs.accent.color, 'paper'); applySurface(mats.ceiling, WALLPAPER, rs.ceiling, 'paper');
-      applyFloor(); applyDoor();
+      paintFloor(mats.floor, rs.floor); applyZones(); applyDoor();
       for (const w of wallMeshes) w.material = rs.accent.on && rs.accent.wall === w.userData.edge ? mats.accent : mats.wall;
       v.dirty = true;
     }
@@ -908,14 +925,23 @@ export function createInterior(root, { onPlan } = {}) {
       doorTex(d).then(t => { if (mats.door.userData.want !== d.id) return; mats.door.map = t; mats.door.color.set('#ffffff'); mats.door.userData.have = d.id; mats.door.needsUpdate = true; v.dirty = true; }).catch(() => {});
     }
     // 床：写真のある床材は読み込みが終わるまで色＋簡易木目で表示し、終わったら差し替える
-    function applyFloor() {
-      const f = colorOf(FLOORS, rs.floor); mats.floor.userData.want = f.id;
-      if (!f.img) { applySurface(mats.floor, FLOORS, rs.floor, 'plank'); mats.floor.roughness = 0.55; return; }
-      if (mats.floor.userData.have !== f.id) { mats.floor.map = tex('plank'); mats.floor.color.set(f.hex); mats.floor.needsUpdate = true; }
+    function paintFloor(mat, id) {
+      const f = colorOf(FLOORS, id); mat.userData.want = f.id;
+      if (!f.img) { applySurface(mat, FLOORS, id, 'plank'); mat.roughness = 0.55; return; }
+      if (mat.userData.have !== f.id) { mat.map = f.series === 'stone' ? null : tex('plank'); mat.color.set(f.hex); mat.needsUpdate = true; }
       floorTex(f).then(t => {
-        if (mats.floor.userData.want !== f.id) return;
-        mats.floor.map = t; mats.floor.color.set('#ffffff'); mats.floor.roughness = 0.6; mats.floor.userData.have = f.id; mats.floor.needsUpdate = true; v.dirty = true;
+        if (mat.userData.want !== f.id) return;
+        mat.map = t; mat.color.set('#ffffff'); mat.roughness = f.rough || 0.6; mat.userData.have = f.id; mat.needsUpdate = true; v.dirty = true;
       }).catch(() => {});
+    }
+    // 床の切り替え：選んでいない場所は LDK の床のまま（重ねた床は隠す）
+    const zoneMats = {};
+    function applyZones() {
+      for (const z of room.floorZones || []) {
+        const id = rs.zoneFloor && rs.zoneFloor[z.id], mat = id ? (zoneMats[z.id] || (zoneMats[z.id] = std({ roughness: 0.8 }))) : mats.floor;
+        if (id) paintFloor(mat, id);
+        for (const m of zoneMeshes) if (m.zone === z.id) { m.mesh.material = mat; if (m.overlay) m.mesh.visible = !!id; }
+      }
     }
     function applyTime() {
       const n = state.night, lit = n || !!state.dayLights, lc = colorOf(LIGHTCOL, rs.lightCol);
@@ -1143,6 +1169,12 @@ export function createInterior(root, { onPlan } = {}) {
         ${FLOOR_SERIES.map(([k, label, note]) => { const list = FLOORS.filter(f => f.series === k), open = list.some(f => f.id === rs.floor) || (k === 'trinity' && !FLOORS.some(f => f.id === rs.floor && f.series === 'myfloor'));
           return `<details class="in-fl"${open ? ' open' : ''}><summary><b>${label}</b><span>${list.length}色${note ? `・${note}` : ''}</span></summary>
           <div class="colors">${list.map(o => `<button type="button" class="chip${o.tex && !o.img ? ' tx' : ''}" data-floor="${o.id}" aria-pressed="${rs.floor === o.id}" title="${floorLabel(o)}" aria-label="${floorLabel(o)}" style="background:${o.hex}${o.img ? ` url(${o.img}) center/cover` : ''}"></button>`).join('')}</div></details>`; }).join('')}</section>
+      ${room.floorZones ? `<section class="sec"><div class="sec-h"><h2>水回り・キッチンの床</h2></div>
+        <p class="note">イエリアフロア セレクト 石目柄（艶消し）YN84・303×1,818mm・¥14,550/㎡。キッチンはキッチンの端から北の壁まで垂直に区切ります。</p>
+        ${room.floorZones.map(z => { const cur = rs.zoneFloor && rs.zoneFloor[z.id];
+          return `<div class="in-dopt"><span>${z.name}</span><small class="note">${cur ? floorLabel(colorOf(FLOORS, cur)) : 'LDK の床と同じ'}</small>
+          <div class="seg"><button type="button" data-zfloor="${z.id}:" aria-pressed="${!cur}">LDK と同じ</button></div></div>
+          <div class="colors">${STONE.map(o => `<button type="button" class="chip" data-zfloor="${z.id}:${o.id}" aria-pressed="${cur === o.id}" title="${floorLabel(o)}" aria-label="${floorLabel(o)}" style="background:${o.hex} url(${o.img}) center/cover"></button>`).join('')}</div>`; }).join('')}</section>` : ''}
       <section class="sec"><div class="sec-h"><h2>室内ドア・収納扉</h2><span class="cur">${doorLabel(doorOf(rs.door))}</span></div>
         ${DOOR_SERIES.map(([k, label, note]) => { const cur = doorOf(rs.door).id, list = DOORCOL.filter(o => o.series === k);
           return `<details class="in-fl"${list.some(o => o.id === cur) ? ' open' : ''}><summary><b>${label}</b><span>${note}</span></summary>
@@ -1180,6 +1212,7 @@ export function createInterior(root, { onPlan } = {}) {
     else if (d.accent) { rs.accent.color = d.accent; v.applyMats(); }
     else if (d.ceil) { rs.ceiling = d.ceil; v.applyMats(); }
     else if (d.floor) { rs.floor = d.floor; v.applyMats(); }
+    else if (d.zfloor) { const [z, f] = d.zfloor.split(':'); rs.zoneFloor = { ...rs.zoneFloor, [z]: f || undefined }; v.applyMats(); }
     else if (d.door) { rs.door = d.door; v.applyMats(); }
     else if (d.dframe) { rs.doorFrame = d.dframe; v.applyDoor(); }
     else if (d.dknob) { rs.doorKnob = d.dknob; v.applyDoor(); }
@@ -1239,6 +1272,7 @@ export function createInterior(root, { onPlan } = {}) {
         const v = views[s], rs = v.rs, src = v.render(), cp = mkC(src.width, src.height); cp.getContext('2d').drawImage(src, 0, 0);
         const lines = [`壁紙：${colorOf(WALLPAPER, rs.wall).name}${rs.accent.on ? `／アクセント：${colorOf(WALLPAPER, rs.accent.color).name}（${wallName(rs.accent.wall)}）` : ''}`,
           `天井：${colorOf(WALLPAPER, rs.ceiling).name}／床：${floorLabel(colorOf(FLOORS, rs.floor))}`,
+          ...(room.floorZones || []).map(z => { const id = rs.zoneFloor && rs.zoneFloor[z.id]; return `${z.name}の床：${id ? floorLabel(colorOf(FLOORS, id)) : 'LDK と同じ'}`; }),
           `室内ドア：${doorLabel(doorOf(rs.door))}・枠${colorOf(DFRAME, rs.doorFrame).name}・ハンドル${colorOf(DKNOB, rs.doorKnob).name}／照明色：${colorOf(LIGHTCOL, rs.lightCol).name}`,
           ...(room.fixed || []).filter(f => CAT[f.type].kit).map(f => `${CAT[f.type].name.replace(/（.*）/, '')}：${kitDesc(f.type, rs)}`),
           ...((room.fixed || []).some(f => f.type === 'fridge') ? [`冷蔵庫：${colorOf(FRIDGE, rs.kitchen && rs.kitchen.fridge).name}`] : []),
