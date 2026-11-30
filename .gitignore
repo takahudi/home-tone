@@ -1,2 +1,7 @@
 .venv/
 __pycache__/
+data/
+artifacts/
+outputs/
+家具・空調・電源の配置比較.html
+
