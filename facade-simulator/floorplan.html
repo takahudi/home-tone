@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2D平面図エディタ（家具・エアコン・コンセント配置）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="floorplan/floorplan.css">
+</head>
+<body>
+<div class="fp-app">
+  <!-- ===== 1段目：ヘッダー ===== -->
+  <header class="fp-bar">
+    <div class="fp-brand">
+      <div>
+        <h1>2D平面図エディタ</h1>
+        <p>プランNo.5（2026.11.10 図面一式）・<span id="planNameLabel">案A（図面ベース）</span> ／ <span class="num">4,400 × 10,010 mm</span></p>
+      </div>
+    </div>
+
+    <div class="fp-actions">
+      <a class="btn small" href="index.html" title="外観・内観3Dシミュレーターを開く">← 外観・内観 3D</a>
+
+      <div class="seg" id="planSeg" role="tablist" aria-label="比較プラン">
+        <button type="button" data-plan="A" aria-pressed="true">案A</button>
+        <button type="button" data-plan="B" aria-pressed="false">案B</button>
+        <button type="button" data-plan="C" aria-pressed="false">案C</button>
+      </div>
+
+      <details class="pop-menu" id="planMenu">
+        <summary class="btn small">プラン操作 ▾</summary>
+        <div class="pop-body">
+          <div class="pop-title">プリセット読み込み</div>
+          <button type="button" class="btn small" id="presetDrawingBtn">2026.11.10 図面どおり（現状）</button>
+          <button type="button" class="btn small" id="presetProposalBtn">配置案ベース（提案）</button>
+          <div class="pop-sep"></div>
+          <button type="button" class="btn small" id="copyPlanBtn">この案を別の案にコピー</button>
+          <button type="button" class="btn small" id="renamePlanBtn">プラン名を変更</button>
+        </div>
+      </details>
+
+      <button type="button" class="cost-badge" id="costSummaryBadge" title="変更一覧と概算費用を開く">変更 0件・新設 ¥0</button>
+      <button type="button" class="btn small" id="scheduleBtn">一覧表・概算</button>
+
+      <details class="pop-menu" id="exportMenu">
+        <summary class="btn small primary">保存・出力 ▾</summary>
+        <div class="pop-body">
+          <div class="pop-title">画像・印刷出力</div>
+          <button type="button" class="btn small" id="expPngCur">現在の階を PNG 保存</button>
+          <button type="button" class="btn small" id="expPngAll">全3階まとめて PNG 保存</button>
+          <button type="button" class="btn small" id="expSvgAll">全3階まとめて SVG 保存</button>
+          <button type="button" class="btn small" id="expPrint">印刷 / PDF保存（一覧付）</button>
+          <div class="pop-sep"></div>
+          <div class="pop-title">データ保存・読込（JSON）</div>
+          <button type="button" class="btn small" id="expJson">JSON ファイルに書き出す</button>
+          <button type="button" class="btn small" id="impJson">JSON ファイルから読み込む</button>
+        </div>
+      </details>
+      <input type="file" id="importInput" accept=".json,application/json" hidden>
+
+      <button type="button" class="btn small" id="helpBtn">使い方</button>
+    </div>
+  </header>
+
+  <!-- ===== 2段目：階・レイヤー・スナップ・ズーム ===== -->
+  <div class="fp-subbar">
+    <div class="sub-group">
+      <div class="seg" id="floorSeg" role="tablist" aria-label="階切替">
+        <button type="button" data-floor="f1" aria-pressed="true">1階</button>
+        <button type="button" data-floor="f2" aria-pressed="false">2階</button>
+        <button type="button" data-floor="f3" aria-pressed="false">3階</button>
+        <button type="button" data-floor="all" aria-pressed="false">全階一覧</button>
+      </div>
+
+      <button type="button" class="btn small" id="undoBtn" disabled title="元に戻す (Ctrl+Z)">↶ 戻す</button>
+      <button type="button" class="btn small" id="redoBtn" disabled title="やり直す (Ctrl+Y)">↷ やり直す</button>
+      <button type="button" class="btn small" id="measureBtn" aria-pressed="false" title="2点間の距離をmm単位で計測">📏 距離計測</button>
+    </div>
+
+    <div class="sub-group" id="layerBar">
+      <div class="layer-checks">
+        <label><input type="checkbox" data-layer="furniture" checked> 家具</label>
+        <label class="furn-op-ctrl" id="furnOpacityWrap" title="家具の濃さ（5%の極薄〜100%）">
+          <span class="furn-op-lbl">濃さ</span>
+          <input type="range" id="furnOpacityRange" min="5" max="100" step="5" value="25">
+          <span class="furn-op-val" id="furnOpacityVal">25%</span>
+        </label>
+        <label><input type="checkbox" data-layer="aircon" checked> エアコン</label>
+        <label title="エアコンの風（気流扇形・矢印）を表示"><input type="checkbox" data-layer="airflow"> 気流</label>
+        <label><input type="checkbox" data-layer="outdoor" checked> 室外機</label>
+        <label title="室内機〜室外機の配管ルートを表示"><input type="checkbox" data-layer="pipes"> 配管線</label>
+        <label><input type="checkbox" data-layer="outlets" checked> コンセント</label>
+        <label><input type="checkbox" data-layer="heights"> 高さ表記</label>
+        <label><input type="checkbox" data-layer="equipment" checked> 床暖・換気</label>
+        <label><input type="checkbox" data-layer="dims" checked> 寸法線</label>
+        <label><input type="checkbox" data-layer="grid" checked> グリッド</label>
+        <label title="2026.11.10 図面どおりの配置を点線で重ねて比較"><input type="checkbox" data-layer="ghost"> 現状と重ね比較</label>
+      </div>
+
+      <select class="mini-select" id="snapSelect" title="移動スナップ刻み">
+        <option value="50">スナップ 50mm</option>
+        <option value="100">スナップ 100mm</option>
+        <option value="10">スナップ 10mm</option>
+        <option value="0">スナップ OFF</option>
+      </select>
+      <select class="mini-select" id="gridSelect" title="グリッド間隔">
+        <option value="910">910mm (尺)</option>
+        <option value="1m">1,000mm (1m)</option>
+      </select>
+
+      <div class="sub-group" style="gap:3px">
+        <button type="button" class="btn xs" id="zoomOutBtn" title="縮小">−</button>
+        <span class="zoom-pill" id="zoomLabel">100%</span>
+        <button type="button" class="btn xs" id="zoomInBtn" title="拡大">＋</button>
+        <button type="button" class="btn xs" id="zoomFitBtn" title="全体表示にリセット">全体</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 3カラム メイン ===== -->
+  <main class="fp-workspace">
+    <!-- 左：追加パレット -->
+    <aside class="fp-left" aria-label="配置パーツパレット">
+      <div class="left-tabs">
+        <div class="seg full" id="leftTabs" role="tablist">
+          <button type="button" data-ltab="furn" aria-pressed="true">家具</button>
+          <button type="button" data-ltab="ac" aria-pressed="false">エアコン</button>
+          <button type="button" data-ltab="outlet" aria-pressed="false">コンセント</button>
+        </div>
+      </div>
+      <div class="left-body" id="leftBody"></div>
+    </aside>
+
+    <!-- 中央：2D 平面図キャンバス -->
+    <section class="fp-center" aria-label="2次元平面図キャンバス">
+      <div class="tool-banner" id="toolBanner" hidden></div>
+      <div class="warnings-bar" id="warningsBar" hidden></div>
+
+      <div class="single-canvas-wrap" id="singleCanvasWrap">
+        <svg id="fpSvg" role="img" aria-label="2次元平面図"></svg>
+      </div>
+      <div class="all-floors-wrap" id="allFloorsWrap" hidden></div>
+
+      <footer class="fp-legend">
+        <span class="leg-item"><i class="leg-dot" style="background:#dc2626"></i>図面どおり</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#2563eb"></i>移設・高さ変更</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#16a34a"></i>新設</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#64748b"></i>撤去</span>
+        <span class="leg-item"><svg class="leg-ico" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5" fill="#fff" stroke="#dc2626" stroke-width="1.2"/><path d="M1.5,7 A5.5,5.5 0 0 0 12.5,7 Z" fill="#dc2626"/><circle cx="5" cy="5" r="1.1" fill="#dc2626"/><circle cx="9" cy="5" r="1.1" fill="#dc2626"/></svg>2口 (E:アース / 専:専用)</span>
+        <span class="leg-item"><span class="leg-box">TV</span>TV配線</span>
+        <span class="leg-item"><span class="leg-box">LAN</span>LAN(CAT6A)</span>
+        <span class="leg-item"><span class="leg-box">持込RC</span>エアコン (RC=標準)</span>
+        <span class="leg-item" style="margin-left:auto">ホイール:拡大縮小 ／ 背景ドラッグ:移動 ／ R:回転</span>
+      </footer>
+    </section>
+
+    <!-- 右：プロパティ編集＆配置チェック -->
+    <aside class="fp-right" aria-label="プロパティインスペクタ">
+      <div id="inspectorBody"></div>
+    </aside>
+  </main>
+</div>
+
+<!-- ===== 一覧表・概算モーダル ===== -->
+<div class="modal" id="scheduleModal" hidden role="dialog" aria-modal="true" aria-labelledby="schedTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="schedTitle">エアコン・コンセント変更一覧と概算費用</h2>
+      <button type="button" class="btn small" id="closeSchedule">閉じる</button>
+    </div>
+    <div class="modal-body" id="scheduleBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn small" id="csvBtn">CSV ダウンロード</button>
+      <button type="button" class="btn small primary" id="modalPrintBtn">印刷 / PDF保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 使い方モーダル ===== -->
+<div class="modal" id="helpModal" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="modal-card narrow">
+    <div class="modal-head">
+      <h2 id="helpTitle">2D平面図エディタの使い方</h2>
+      <button type="button" class="btn small" id="closeHelp">閉じる</button>
+    </div>
+    <div class="modal-body">
+      <ul class="help-list">
+        <li><b>家具の配置と編集：</b>左の「家具」タブからクリックで追加。平面図上でドラッグ移動（壁に近づくと自動でピタッと吸着します）、四隅ハンドルでサイズ変更、上部丸ハンドルまたは <span class="kbd">R</span> キーで回転できます。</li>
+        <li><b>エアコンの配置と気流チェック：</b>左の「エアコン」タブから能力を選び、壁をクリックして配置。ドラッグで別の壁へ移動でき、室外機や横貫配管の折れ点もドラッグで調整できます。ベッドの枕が気流の正面に入ると自動で赤く警告します。</li>
+        <li><b>コンセント・配線の編集：</b>左の「コンセント」タブから記号（2口・アース付・専用回路・TV・LAN・スイッチ・床アップコンセント等）を選び壁をクリック。ドラッグすると角からの距離（mm）がリアルタイム表示されます。右パネルで高さ（FL+mm）やステータス（図面どおり／移設／新設／撤去）を編集すると概算費用も自動集計されます。</li>
+        <li><b>プラン比較（案A / 案B / 案C）：</b>初期状態では「案A」に 2026.11.10 図面どおりの現状、「案B」に検討中の配置案が入っています。「現状と重ね比較」をオンにすると図面原案を点線で重ねて差分を確認できます。</li>
+        <li><b>距離計測ツール：</b>「📏 距離計測」をオンにして2点間をドラッグすると通路幅や離隔寸法（mm）を測れます（<span class="kbd">Shift</span> で水平・垂直固定）。</li>
+        <li><b>ショートカット：</b><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span> 階切替 ／ <span class="kbd">R</span> 90°回転・反転 ／ <span class="kbd">↑↓←→</span> 50mm移動（<span class="kbd">Shift</span>で10mm） ／ <span class="kbd">Ctrl+Z</span> 戻す ／ <span class="kbd">Ctrl+D</span> 複製 ／ <span class="kbd">Del</span> 削除。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 印刷時のみ表示される全階＋一覧シート -->
+<div id="printSheet"></div>
+
+<script src="floorplan/floorplan-data.js"></script>
+<script src="floorplan/floorplan-render.js"></script>
+<script src="floorplan/floorplan-app.js"></script>
+</body>
+</html>
