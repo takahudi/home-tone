@@ -1,6 +1,6 @@
 /* ==========================================================================
    2次元平面図エディタ — SVG レンダリングエンジン
-   2026.11.10【図面一式】.pdf 準拠の建築・電気・空調記号表現
+   2026.11.30【電気造作図面】.pdf 準拠の建築・電気・空調記号表現
    1m = 100 SVG ユーザー単位（1単位 = 10mm）
    ========================================================================== */
 (function (global) {
@@ -141,7 +141,6 @@
           `<text x="23" y="12.5" font-size="9.5" font-weight="700" fill="${col}" dominant-baseline="central">E</text>`;
         break;
       case 'sp':
-      case 'ac_out':
         inner = `<g transform="translate(13,12) rotate(180)">${outletHalfCircle(col, 6.0, false)}</g>` +
           `<text x="22" y="12.5" font-size="8.5" font-weight="700" fill="${col}" dominant-baseline="central">専</text>`;
         break;
@@ -787,16 +786,25 @@
           `<text x="0" y="11" font-size="6.2" font-weight="700" fill="${col}" text-anchor="middle" dominant-baseline="central" class="fp-lbl">JEMA</text>`) +
         `</g>`;
     }
-    // 2F IP親・床暖・給湯（P.8 準拠：横並び/2段の赤枠ボックス）
+    // 2F IP親・床暖（P.8 準拠：縦2段の赤枠ボックス。給湯併記時は3枠）
     if (lbl.includes('IP親')) {
+      if (lbl.includes('給湯')) {
+        return `<g${rot}>` +
+          `<rect x="-22" y="-13" width="20" height="11" fill="${fill}" stroke="${col}" stroke-width="1.05"${dash}/>` +
+          `<rect x="-22" y="0" width="22" height="11" fill="${fill}" stroke="${col}" stroke-width="1.05"${dash}/>` +
+          `<rect x="1" y="0" width="20" height="11" fill="${fill}" stroke="${col}" stroke-width="1.05"${dash}/>` +
+          (isGhost ? '' :
+            `<text x="-12" y="-7.2" font-size="6.8" font-weight="700" fill="${col}" text-anchor="middle" dominant-baseline="central">床暖</text>` +
+            `<text x="-11" y="5.8" font-size="6.8" font-weight="700" fill="${col}" text-anchor="middle" dominant-baseline="central">IP親</text>` +
+            `<text x="11" y="5.8" font-size="6.8" font-weight="700" fill="${col}" text-anchor="middle" dominant-baseline="central">給湯</text>`) +
+          `</g>`;
+      }
       return `<g${rot}>` +
-        `<rect x="-22" y="-13" width="20" height="11" fill="${fill}" stroke="${col}" stroke-width="1.05"${dash}/>` +
-        `<rect x="-22" y="0" width="22" height="11" fill="${fill}" stroke="${col}" stroke-width="1.05"${dash}/>` +
-        `<rect x="1" y="0" width="20" height="11" fill="${fill}" stroke="${col}" stroke-width="1.05"${dash}/>` +
+        `<rect x="-12" y="-12" width="24" height="11" fill="${fill}" stroke="${col}" stroke-width="1.05"${dash}/>` +
+        `<rect x="-12" y="0" width="24" height="11" fill="${fill}" stroke="${col}" stroke-width="1.05"${dash}/>` +
         (isGhost ? '' :
-          `<text x="-12" y="-7.2" font-size="6.8" font-weight="700" fill="${col}" text-anchor="middle" dominant-baseline="central">床暖</text>` +
-          `<text x="-11" y="5.8" font-size="6.8" font-weight="700" fill="${col}" text-anchor="middle" dominant-baseline="central">IP親</text>` +
-          `<text x="11" y="5.8" font-size="6.8" font-weight="700" fill="${col}" text-anchor="middle" dominant-baseline="central">給湯</text>`) +
+          `<text x="0" y="-6.2" font-size="6.8" font-weight="700" fill="${col}" text-anchor="middle" dominant-baseline="central">床暖</text>` +
+          `<text x="0" y="5.8" font-size="6.8" font-weight="700" fill="${col}" text-anchor="middle" dominant-baseline="central">IP親</text>`) +
         `</g>`;
     }
     // 2F 浴室乾燥（ガス浴）
@@ -804,6 +812,13 @@
       return `<g${rot}>` +
         `<rect x="-15" y="-6" width="30" height="12" fill="${fill}" stroke="${col}" stroke-width="1.1"${dash}/>` +
         (isGhost ? '' : `<text x="0" y="0.4" font-size="7" font-weight="700" fill="${col}" text-anchor="middle" dominant-baseline="central">ガス浴</text>`) +
+        `</g>`;
+    }
+    // 2F 給湯リモコン単体
+    if (lbl.includes('給湯')) {
+      return `<g${rot}>` +
+        `<rect x="-12" y="-6" width="24" height="12" fill="${fill}" stroke="${col}" stroke-width="1.1"${dash}/>` +
+        (isGhost ? '' : `<text x="0" y="0.4" font-size="7" font-weight="700" fill="${col}" text-anchor="middle" dominant-baseline="central">給湯</text>`) +
         `</g>`;
     }
     const shortTxt = lbl.length > 0 && lbl.length <= 4 ? lbl : 'RC';
@@ -900,13 +915,16 @@
           break;
         }
         case 'diamond': {
-          // TV端子＋2口（P.7/P.8/P.9 準拠：半塗り2口コンセント＋室内側に [TV] 枠）
+          // TV端子＋2口/4口（P.7/P.8/P.9 準拠：半塗りコンセント＋室内側に [TV] 枠）
           const isVert = wd === 'e' || wd === 'w';
           const tx = cx + vIn[0] * 13.5;
           const tz = cz + vIn[1] * 13.5;
           const fill = isGhost ? 'none' : '#ffffff';
           const dash = isGhost ? ' stroke-dasharray="2.5 2"' : '';
+          const is4 = !isGhost && (o.label || '').includes('4口');
+          const so4 = suffixOffset(wd);
           shape = `<g transform="translate(${cx},${cz}) rotate(${rot})">${outletHalfCircle(col, 5.8, isGhost)}</g>` +
+            (is4 ? `<text x="${(cx + so4.dx).toFixed(1)}" y="${(cz + so4.dy).toFixed(1)}" font-size="8.2" font-weight="700" fill="${col}" text-anchor="${so4.anchor}" dominant-baseline="central" class="fp-lbl">4</text>` : '') +
             `<g transform="translate(${tx.toFixed(1)},${tz.toFixed(1)})${isVert ? ' rotate(-90)' : ''}">` +
             `<rect x="-10.5" y="-5.5" width="21" height="11" fill="${fill}" stroke="${col}" stroke-width="1.1"${dash}/>` +
             (isGhost ? '' : `<text x="0" y="0.4" font-size="7.5" font-weight="700" fill="${col}" text-anchor="middle" dominant-baseline="central">TV</text>`) +
@@ -918,11 +936,6 @@
           const so = suffixOffset(wd);
           shape = `<g transform="translate(${cx},${cz}) rotate(${rot})">${outletHalfCircle(col, 6.2, isGhost)}</g>` +
             (isGhost ? '' : `<text x="${(cx + so.dx).toFixed(1)}" y="${(cz + so.dy).toFixed(1)}" font-size="8.2" font-weight="700" fill="${col}" text-anchor="${so.anchor}" dominant-baseline="central" class="fp-lbl">専</text>`);
-          break;
-        }
-        case 'ac': {
-          // エアコン専用電源（P.7/P.8/P.9 準拠：RC 枠脇の半塗りコンセント記号）
-          shape = `<g transform="translate(${cx},${cz}) rotate(${rot})">${outletHalfCircle(col, 5.8, isGhost)}</g>`;
           break;
         }
         case 'earth': {
@@ -1012,7 +1025,7 @@
       // 高さ表記（H=900 等）
       let hEl = '';
       if (!isGhost && showHeights && o.height > 0 && o.status !== 'remove') {
-        const hasSuffix = info.shape === 'earth' || info.shape === 'special' || info.shape === 'ac' || info.shape === 'wp';
+        const hasSuffix = info.shape === 'earth' || info.shape === 'special' || info.shape === 'wp';
         const extra = info.shape === 'diamond' ? 24 : (hasSuffix && (wd === 'e' || wd === 'w') ? 22 : 14);
         const hx = wd === 'e' ? cx - extra - 4 : (wd === 'w' ? cx + extra + 4 : cx);
         const hy = wd === 's' ? cz - extra : (wd === 'n' ? cz + extra : cz + 11);

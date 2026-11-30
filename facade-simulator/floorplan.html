@@ -16,7 +16,7 @@
     <div class="fp-brand">
       <div>
         <h1>2D平面図エディタ</h1>
-        <p>プランNo.5（2026.11.10 図面一式）・<span id="planNameLabel">案A（図面ベース）</span> ／ <span class="num">4,400 × 10,010 mm</span></p>
+        <p>プランNo.5（2026.11.30 電気造作図面）・<span id="planNameLabel">案A（図面ベース）</span> ／ <span class="num">4,400 × 10,010 mm</span></p>
       </div>
     </div>
 
@@ -33,7 +33,7 @@
         <summary class="btn small">プラン操作 ▾</summary>
         <div class="pop-body">
           <div class="pop-title">プリセット読み込み</div>
-          <button type="button" class="btn small" id="presetDrawingBtn">2026.11.10 図面どおり（現状）</button>
+          <button type="button" class="btn small" id="presetDrawingBtn">2026.11.30 図面どおり（現状）</button>
           <button type="button" class="btn small" id="presetProposalBtn">配置案ベース（提案）</button>
           <div class="pop-sep"></div>
           <button type="button" class="btn small" id="copyPlanBtn">この案を別の案にコピー</button>
@@ -96,7 +96,7 @@
         <label><input type="checkbox" data-layer="equipment" checked> 床暖・換気</label>
         <label><input type="checkbox" data-layer="dims" checked> 寸法線</label>
         <label><input type="checkbox" data-layer="grid" checked> グリッド</label>
-        <label title="2026.11.10 図面どおりの配置を点線で重ねて比較"><input type="checkbox" data-layer="ghost"> 現状と重ね比較</label>
+        <label title="2026.11.30 電気造作図面どおりの配置を点線で重ねて比較"><input type="checkbox" data-layer="ghost"> 現状と重ね比較</label>
       </div>
 
       <select class="mini-select" id="snapSelect" title="移動スナップ刻み">
@@ -190,7 +190,7 @@
         <li><b>家具の配置と編集：</b>左の「家具」タブからクリックで追加。平面図上でドラッグ移動（壁に近づくと自動でピタッと吸着します）、四隅ハンドルでサイズ変更、上部丸ハンドルまたは <span class="kbd">R</span> キーで回転できます。</li>
         <li><b>エアコンの配置と気流チェック：</b>左の「エアコン」タブから能力を選び、壁をクリックして配置。ドラッグで別の壁へ移動でき、室外機や横貫配管の折れ点もドラッグで調整できます。ベッドの枕が気流の正面に入ると自動で赤く警告します。</li>
         <li><b>コンセント・配線の編集：</b>左の「コンセント」タブから記号（2口・アース付・専用回路・TV・LAN・スイッチ・床アップコンセント等）を選び壁をクリック。ドラッグすると角からの距離（mm）がリアルタイム表示されます。右パネルで高さ（FL+mm）やステータス（図面どおり／移設／新設／撤去）を編集すると概算費用も自動集計されます。</li>
-        <li><b>プラン比較（案A / 案B / 案C）：</b>初期状態では「案A」に 2026.11.10 図面どおりの現状、「案B」に検討中の配置案が入っています。「現状と重ね比較」をオンにすると図面原案を点線で重ねて差分を確認できます。</li>
+        <li><b>プラン比較（案A / 案B / 案C）：</b>初期状態では「案A」に 2026.11.30 電気造作図面どおりの現状、「案B」に検討中の配置案が入っています。「現状と重ね比較」をオンにすると図面原案を点線で重ねて差分を確認できます。</li>
         <li><b>距離計測ツール：</b>「📏 距離計測」をオンにして2点間をドラッグすると通路幅や離隔寸法（mm）を測れます（<span class="kbd">Shift</span> で水平・垂直固定）。</li>
         <li><b>ショートカット：</b><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span> 階切替 ／ <span class="kbd">R</span> 90°回転・反転 ／ <span class="kbd">↑↓←→</span> 50mm移動（<span class="kbd">Shift</span>で10mm） ／ <span class="kbd">Ctrl+Z</span> 戻す ／ <span class="kbd">Ctrl+D</span> 複製 ／ <span class="kbd">Del</span> 削除。</li>
       </ul>

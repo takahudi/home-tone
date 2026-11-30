@@ -7,7 +7,7 @@
   const Data = global.FPData;
   const Render = global.FPRender;
 
-  const STORAGE_KEY = 'home-tone-floorplan-v1';
+  const STORAGE_KEY = 'home-tone-floorplan-v2';
   const MAX_HISTORY = 60;
 
   const $ = (sel, el) => (el || document).querySelector(sel);
@@ -68,6 +68,21 @@
   /* ------------------------------------------------------------------------
      永続化 & 履歴
      ------------------------------------------------------------------------ */
+  function sanitizePlans(plans) {
+    if (!plans) return plans;
+    for (const key of Object.keys(plans)) {
+      const p = plans[key];
+      if (!p || !p.data) continue;
+      for (const fid of ['f1', 'f2', 'f3']) {
+        const fs = p.data[fid];
+        if (fs && Array.isArray(fs.outlets)) {
+          fs.outlets = fs.outlets.filter(o => o && o.kind !== 'ac_out');
+        }
+      }
+    }
+    return plans;
+  }
+
   function loadState() {
     const def = defaultAppState();
     try {
@@ -75,6 +90,7 @@
       if (!raw) return def;
       const saved = JSON.parse(raw);
       if (!saved || !saved.plans || !saved.plans.A) return def;
+      sanitizePlans(saved.plans);
       return {
         ...def,
         ...saved,
@@ -562,6 +578,7 @@
           <h3>配置チェックの目安（図面P.6より）</h3>
           <ul class="pal-notes">
             <li>室内機サイズ目安：W730〜800 × H250〜295 × D250〜380mm</li>
+            <li>エアコン電源は図面仕様どおりエアコン本体に含まれる前提で表記しています</li>
             <li>寝室は<b>枕を気流の正面から外す</b>（真下 or 別の壁）</li>
             <li>内壁設置時は<b>横貫配管</b>または<b>先行配管（¥15,000）</b>を確認</li>
             <li>北側隣地離れは約590mm（2段積架台 ¥26,250 も可）</li>
@@ -796,7 +813,6 @@
           </div>
           <div class="btn-row">
             <button type="button" class="btn small" id="acToggleOut">${item.outdoor ? '室外機を非表示' : '室外機を表示'}</button>
-            <button type="button" class="btn small primary" id="acAddPower">近くにAC電源を追加</button>
           </div>
           <div class="field">
             <label>メモ</label>
@@ -1094,6 +1110,7 @@
     }
     if (!confirm(`「${file.name}」を読み込みます。現在の編集内容は置き換わります。よろしいですか？`)) return;
     const def = defaultAppState();
+    sanitizePlans(parsed.state.plans);
     state = {
       ...def,
       ...parsed.state,
@@ -1459,7 +1476,7 @@
 
     // プリセット・プラン管理メニュー
     $('#presetDrawingBtn').addEventListener('click', () => {
-      if (!confirm(`${curPlan().name} を「2026.11.10 図面どおり（現状）」で初期化しますか？`)) return;
+      if (!confirm(`${curPlan().name} を「2026.11.30 電気造作図面どおり（現状）」で初期化しますか？`)) return;
       pushUndo();
       curPlan().data = Data.createDrawingPreset();
       selection = null;
@@ -1644,25 +1661,6 @@
         pushUndo();
         item.outdoor = item.outdoor ? null : Data.snapToExteriorPerimeter(item.x, item.z, 0.36);
         saveState(); renderCanvas(); renderInspector();
-        return;
-      }
-      if (b.id === 'acAddPower') {
-        const fid = state.activeFloor;
-        const d = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] }[item.dir] || [0, 1];
-        const side = [-d[1], d[0]];
-        const px = item.x + side[0] * 0.45, pz = item.z + side[1] * 0.45;
-        const sn = Data.snapPointToWall(fid, px, pz, { snapStep: 0.05 });
-        pushUndo();
-        const fs = curFloorData(fid);
-        const o = Data.mkOut('ac_out', sn ? sn.x : item.x, sn ? sn.z : item.z, sn ? sn.wallDir : Data.OPP_DIR[item.dir], item.roomId, {
-          height: 2000,
-          status: 'new',
-          label: `AC専用電源 (${item.voltage})`,
-        });
-        fs.outlets.push(o);
-        saveState();
-        setSelection({ type: 'outlet', id: o.id });
-        renderSummaryBadge();
         return;
       }
       if (b.dataset.outStatus) {

@@ -1,6 +1,6 @@
 /* ==========================================================================
    2次元平面図エディタ — 建築データ・カタログ・プリセット
-   基準図面: プランNo.5（2026.11.10版・10,010 × 4,400 mm）
+   基準図面: プランNo.5（2026.11.30 電気造作図面・10,010 × 4,400 mm）
    座標系: x = 西(0) → 東(10.01 m), z = 北(0) → 南(4.40 m)
    ========================================================================== */
 (function (global) {
@@ -11,7 +11,7 @@
     depth: 4.40,    // m (4,400 mm)
     ceilingH: 2.40, // m (2,400 mm)
     module: 0.91,   // m (910 mm 尺モジュール)
-    planName: 'プランNo.5（2026.11.10 図面一式）',
+    planName: 'プランNo.5（2026.11.30 電気造作図面）',
     spec: '木造2×4 3階建・耐震等級3・天井高 2,400 mm',
   };
 
@@ -199,10 +199,11 @@
       extraWalls: [
         { id: 'kit_w', a: [4.645, 1.59], b: [4.645, 2.49], dir: 'w', blowDir: 'w', exterior: false, roomId: 'ldk', label: 'キッチン西側板', outletOnly: true },
         { id: 'shelf_s', a: [3.265, 0.65], b: [3.59, 0.65], dir: 's', blowDir: 's', exterior: false, roomId: 'ldk', label: 'TV横棚内', outletOnly: true },
+        { id: 'shelf_e', a: [3.59, 0.00], b: [3.59, 0.65], dir: 'e', blowDir: 'w', exterior: false, roomId: 'ldk', label: 'TV横棚 東壁', outletOnly: true },
       ],
       floorHeating: [
-        { r: [0.45, 0.55, 2.83, 3.58], label: 'ガス床暖 242-B106 (3030×2379)' },
-        { r: [2.98, 0.92, 4.45, 3.34], label: 'ガス床暖 242-B124 (2424×1470)' },
+        { r: [0.38, 0.50, 2.76, 3.53], label: 'ガス床暖 242-B106 (3030×2379)' },
+        { r: [2.92, 0.85, 4.39, 3.27], label: 'ガス床暖 242-B124 (2424×1470)' },
       ],
       equipment: [
         { kind: 'vent', p: [1.92, 4.40], side: 's', label: '全熱交換30 ①' },
@@ -299,12 +300,12 @@
       ],
       equipment: [
         { kind: 'vent', p: [1.30, 4.40], side: 's', label: '全熱交換20 ②' },
-        { kind: 'vent', p: [6.15, 0.00], side: 'n', label: '全熱交換20 ③' },
-        { kind: 'vent', p: [7.65, 0.00], side: 'n', label: '全熱交換20 ④' },
+        { kind: 'vent', p: [6.10, 0.00], side: 'n', label: '全熱交換20 ③' },
+        { kind: 'vent', p: [8.40, 0.00], side: 'n', label: '全熱交換20 ④' },
         { kind: 'smoke', p: [2.85, 2.85], label: 'S' },
         { kind: 'smoke', p: [5.10, 1.72], label: 'S' },
+        { kind: 'smoke', p: [3.85, 3.60], label: 'S', sub: 'H2200' },
         { kind: 'smoke', p: [7.90, 3.05], label: 'S' },
-        { kind: 'faucet', p: [0.85, 1.94], label: '壁出水栓' },
         { kind: 'note', p: [5.85, 3.56], text: '腰壁 H1100' },
       ],
       dims: {
@@ -361,7 +362,6 @@
     o4:     { name: '4口コンセント',          short: '4口',    defH: 250,  cost: 9000,  shape: 'double',  desc: '2口×2 連用コンセント（目安）' },
     e:      { name: 'アース付コンセント',     short: 'E',      defH: 400,  cost: 8000,  shape: 'earth',   desc: 'アースターミナル付（冷蔵庫・洗濯機・トイレ）' },
     sp:     { name: '専用回路コンセント',     short: '専',     defH: 1100, cost: 40000, shape: 'special', desc: '分電盤から単独回路（レンジ・食洗機・ホットプレート）' },
-    ac_out: { name: 'エアコン専用電源',       short: 'AC',     defH: 2000, cost: 40000, shape: 'ac',      desc: 'エアコン用 100V/200V 専用コンセント' },
     tv:     { name: 'TV端子＋2口コンセント',  short: 'TV',     defH: 250,  cost: 15000, shape: 'diamond', desc: 'テレビ配線＋2口コンセント' },
     lan:    { name: 'LAN配線（CAT6A）',       short: 'LAN',    defH: 250,  cost: 27000, shape: 'square',  desc: 'CAT6A 配管＋モジュラージャック' },
     wp:     { name: '防水コンセント（外部）', short: 'WP',     defH: 500,  cost: 9000,  shape: 'wp',      desc: '外部防水コンセント（スマートシリーズ）' },
@@ -379,7 +379,7 @@
     remove: { label: '撤去・不要',     short: '撤去', color: '#64748b' },
   };
 
-  // 2026.11.10 図面一式準拠のエアコン図面表記（[持込RC], [持込RC(200V)], [(取付工事) RC], [新規RC]）
+  // 2026.11.30 電気造作図面準拠のエアコン図面表記（[持込RC], [持込RC(200V)], [(取付工事) RC], [新規RC]）
   function getAcDrawingLabel(ac) {
     const src = ac.source || '';
     const vSuffix = ac.voltage === '200V' ? '(200V)' : '';
@@ -400,7 +400,6 @@
     { h: 1200, label: '1200 壁掛/SW' },
     { h: 1550, label: '1550 乾太' },
     { h: 1900, label: '1900 冷蔵庫' },
-    { h: 2000, label: '2000 AC' },
   ];
 
   const AC_CAPACITIES = [
@@ -469,29 +468,32 @@
   }
 
   /* ------------------------------------------------------------------------
-     プリセット1: 2026.11.10 図面どおり（現状）
+     プリセット1: 2026.11.30 電気造作図面どおり（現状）
      ------------------------------------------------------------------------ */
   function createDrawingPreset() {
     _seq = 100;
     return {
       f1: {
         furniture: [
-          mkFurn('bed',   9.47, 1.08, 0,   { label: 'ベッド' }),
-          mkFurn('piano', 9.17, 4.08, 180, { label: '電子ピアノ' }),
+          mkFurn('piano', 8.38, 0.30, 0,   { w: 1.45, d: 0.55, label: '電子ピアノ' }),
+          mkFurn('bench', 8.38, 0.85, 0),
+          mkFurn('bed',   8.28, 3.89, 270, { label: 'ベッド' }),
         ],
         aircons: [
-          mkAc(9.48, 0.0, 's', 'r1', {
+          mkAc(9.45, 0.0, 's', 'r1', {
             cap: '2.5kW (8畳)', source: '施主持込', status: 'keep', len: 2.8,
-            outdoor: [9.48, -0.35],
+            outdoor: [9.45, -0.35],
             note: '図面位置（北壁）。室外機は北側',
           }),
         ],
         outlets: [
-          mkOut('o',      6.47, 0.00, 'n', 'storeS', { height: 250,  label: '収納(S) 2口' }),
-          mkOut('lan',    6.75, 0.00, 'n', 'storeS', { height: 250,  label: 'LAN子' }),
-          mkOut('o',      7.03, 0.00, 'n', 'storeS', { height: 250,  label: '収納(S) 2口' }),
-          mkOut('ac_out', 9.82, 0.00, 'n', 'r1',     { height: 2000, label: 'AC専用電源' }),
-          mkOut('tv',     7.99, 4.40, 's', 'r1',     { height: 250,  label: 'TV端子＋2口' }),
+          mkOut('o',      6.38, 0.00, 'n', 'storeS', { height: 250,  label: '収納(S) 2口' }),
+          mkOut('lan',    6.64, 0.00, 'n', 'storeS', { height: 250,  label: 'LAN子' }),
+          mkOut('o',      6.98, 0.00, 'n', 'storeS', { height: 250,  label: '収納(S) 2口' }),
+          mkOut('tv',     7.56, 0.00, 'n', 'r1',     { height: 250,  label: 'TV端子＋2口' }),
+          mkOut('o',     10.01, 0.42, 'e', 'r1',     { height: 250,  label: '東壁 2口' }),
+          mkOut('o',      7.28, 4.05, 'w', 'r1',     { height: 250,  label: '西壁 2口（枕元）' }),
+          mkOut('o',      9.62, 4.40, 's', 'r1',     { height: 250,  label: '南壁 2口' }),
           mkOut('o',      4.28, 0.00, 'n', 'h1',     { height: 1150, label: '玄関カウンター+150' }),
           mkOut('o',      5.52, 1.78, 's', 'scl',    { height: 550,  label: 'SCL 2口 (FL+550)' }),
           mkOut('rc',     5.20, 1.78, 's', 'scl',    { height: 1200, label: 'IFU / JEMA' }),
@@ -505,83 +507,88 @@
           mkFurn('tvboard',  1.52, 0.24, 0,   { label: 'TVボード' }),
           mkFurn('lowtable', 1.50, 1.50, 0,   { label: 'ローテーブル' }),
           mkFurn('sofa',     1.51, 2.58, 180, { w: 2.00, label: 'ソファ W2.0' }),
-          mkFurn('dining',   3.82, 2.15, 0,   { label: 'ダイニング' }),
-          mkFurn('chair',    3.47, 1.53, 0),
-          mkFurn('chair',    4.17, 1.53, 0),
-          mkFurn('chair',    3.47, 2.77, 180),
-          mkFurn('chair',    4.17, 2.77, 180),
-          mkFurn('desk',     2.73, 4.17, 180, { w: 1.82, d: 0.45, label: 'カウンター D0.45' }),
-          mkFurn('chair',    2.73, 3.72, 0),
+          mkFurn('dining',   3.72, 2.15, 0,   { label: 'ダイニング' }),
+          mkFurn('chair',    3.37, 1.53, 0),
+          mkFurn('chair',    4.07, 1.53, 0),
+          mkFurn('chair',    3.37, 2.77, 180),
+          mkFurn('chair',    4.07, 2.77, 180),
         ],
         aircons: [
-          mkAc(0.0, 0.58, 'e', 'ldk', {
+          mkAc(0.0, 0.62, 'e', 'ldk', {
             cap: '5.6kW (18畳・200V)', voltage: '200V', source: '施主持込', status: 'keep', len: 3.6,
-            outdoor: [-0.42, 0.72],
-            note: '西壁北寄り（200V）。室外機は1F西側',
+            outdoor: [1.25, -0.35],
+            note: '西壁北寄り（200V）。室外機は1Fガレージ北側',
           }),
         ],
         outlets: [
-          mkOut('ac_out', 0.00, 0.28, 'w', 'ldk',   { height: 2000, label: 'LDK AC 200V' }),
-          mkOut('o',      0.00, 0.90, 'w', 'ldk',   { height: 250,  label: '西壁 2口' }),
-          mkOut('tv',     1.52, 0.00, 'n', 'ldk',   { height: 250,  label: 'TV端子＋2口' }),
-          mkOut('o',      3.32, 0.65, 's', 'ldk',   { height: 250,  label: '収納小 2口' }),
-          mkOut('lan',    3.52, 0.65, 's', 'ldk',   { height: 250,  label: 'LAN親・外16・分16' }),
-          mkOut('e',      4.28, 0.00, 'n', 'ldk',   { height: 1900, label: '冷蔵庫 専・E' }),
+          mkOut('o',      0.00, 0.88, 'w', 'ldk',   { height: 250,  label: '西壁 2口' }),
+          mkOut('tv',     1.52, 0.00, 'n', 'ldk',   { height: 250,  label: 'TV端子＋4口' }),
+          mkOut('o',      3.38, 0.00, 'n', 'ldk',   { height: 250,  label: '収納小 北壁 2口' }),
+          mkOut('lan',    3.59, 0.30, 'e', 'ldk',   { height: 1100, label: 'LAN親・外16・分16 (H1100)' }),
+          mkOut('o',      3.59, 0.54, 'e', 'ldk',   { height: 1100, label: '収納小 東壁 2口 (H1100)' }),
+          mkOut('e',      4.28, 0.00, 'n', 'ldk',   { height: 1900, label: '冷蔵庫 E' }),
           mkOut('sp',     4.79, 0.00, 'n', 'ldk',   { height: 1100, label: '家電収納 専' }),
           mkOut('sp',     5.30, 0.00, 'n', 'ldk',   { height: 1100, label: 'レンジ 専・E' }),
-          mkOut('o',      5.76, 0.00, 'n', 'ldk',   { height: 1100, label: 'カップボード 2口' }),
-          mkOut('o',      1.97, 4.40, 's', 'ldk',   { height: 250,  label: '南壁 2口' }),
-          mkOut('o',      3.64, 4.15, 'e', 'ldk',   { height: 250,  label: '階段横 2口' }),
-          mkOut('rc',     5.25, 3.49, 's', 'ldk',   { height: 1300, label: 'IP親・床暖・給湯' }),
-          mkOut('e',      8.19, 0.68, 'e', 'wc2',   { height: 400,  label: '2Fトイレ E' }),
+          mkOut('e',      5.85, 0.00, 'n', 'ldk',   { height: 1100, label: 'カップボード E（レンジ合わせ）' }),
+          mkOut('floor',  4.52, 2.04, 'free', 'ldk', { height: 0,   label: 'アップコンセント（防気カバー）', note: '階段壁から1,450mm' }),
+          mkOut('o',      0.55, 4.40, 's', 'cl2',   { height: 250,  label: '収納(大) 2口' }),
+          mkOut('o',      1.94, 4.40, 's', 'ldk',   { height: 250,  label: '南壁 2口' }),
+          mkOut('gas',    3.64, 4.00, 'e', 'ldk',   { height: 900,  label: '階段横 ガスBOX (H900)' }),
+          mkOut('o',      3.64, 4.22, 'e', 'ldk',   { height: 900,  label: '階段横 2口 (H900)' }),
+          mkOut('rc',     5.15, 3.49, 's', 'ldk',   { height: 1300, label: 'IP親・床暖' }),
+          mkOut('rc',     7.28, 0.85, 'e', 'ldk',   { height: 1300, label: '給湯' }),
+          mkOut('e',      7.45, 0.00, 'n', 'wc2',   { height: 400,  label: '2Fトイレ E' }),
           mkOut('o',      7.75, 4.40, 's', 'hall2', { height: 700,  label: '洗面台電源' }),
-          mkOut('e',      10.01, 2.04, 'e', 'wash', { height: 1100, label: '洗濯機 E' }),
-          mkOut('sp',     10.01, 2.34, 'e', 'wash', { height: 1550, label: '乾太くん 専・E' }),
-          mkOut('gas',    10.01, 2.60, 'e', 'wash', { height: 1380, label: '乾太くん ガスBOX' }),
-          mkOut('o',      8.95, 4.40, 's', 'wash',  { height: 1000, label: '洗面所 2口' }),
-          mkOut('rc',     8.19, 2.02, 'w', 'wash',  { height: 1300, label: '浴室乾燥・給湯' }),
+          mkOut('rc',     8.19, 2.02, 'w', 'wash',  { height: 1300, label: '浴室乾燥（ガス浴）' }),
+          mkOut('sp',     9.48, 1.82, 'n', 'wash',  { height: 1100, label: '洗濯機 専・E' }),
+          mkOut('gas',   10.01, 2.45, 'e', 'wash',  { height: 1550, label: '乾太くん用 ガスBOX (H1550)' }),
+          mkOut('e',      8.95, 4.40, 's', 'wash',  { height: 1000, label: '洗面所 E (H1000)' }),
         ],
       },
       f3: {
         furniture: [
-          mkFurn('bed',   0.53, 3.12, 0,   { label: 'ベッド' }),
-          mkFurn('desk',  3.32, 1.70, 90,  { label: '机' }),
-          mkFurn('chair', 2.74, 1.70, 90),
-          mkFurn('bed',   6.74, 1.05, 0,   { label: 'ベッド' }),
-          mkFurn('desk',  5.49, 2.27, 180, { label: '机' }),
-          mkFurn('chair', 5.49, 1.73, 0),
+          mkFurn('bed',   0.53, 3.35, 0,   { label: 'ベッド' }),
+          mkFurn('desk',  3.32, 1.75, 90,  { label: '机' }),
+          mkFurn('chair', 2.74, 1.75, 90),
+          mkFurn('bed',   6.74, 1.48, 180, { label: 'ベッド' }),
+          mkFurn('desk',  5.45, 2.24, 180, { label: '机' }),
+          mkFurn('chair', 5.45, 1.72, 0),
           mkFurn('bed',   9.47, 1.10, 0,   { label: 'ベッド' }),
           mkFurn('desk',  7.90, 0.33, 0,   { label: '机' }),
           mkFurn('chair', 7.90, 0.95, 180),
         ],
         aircons: [
           mkAc(3.13, 0.0, 's', 'r3a', {
-            cap: '2.2kW (6畳)', source: '標準品（三菱 6帖）', status: 'keep', len: 2.9,
+            cap: '2.5kW (8畳)', source: '施主持込', status: 'keep', len: 2.9,
             outdoor: [2.65, -0.35],
+            note: '図面位置（北壁・持込RC）。室外機は1F北側',
           }),
-          mkAc(6.67, 0.0, 's', 'r3b', {
-            cap: '2.2kW (6畳)', source: '施主持込', status: 'keep', len: 2.4,
+          mkAc(7.28, 0.50, 'w', 'r3b', {
+            cap: '2.2kW (6畳)', source: '標準品（三菱 6帖）', piping: '横貫（内壁経由）', status: 'keep', len: 2.4,
             outdoor: [4.30, -0.35],
+            pipePts: [[7.28, 0.00]],
+            note: '図面位置（東壁・標準品）。北外壁経由で1F北側室外機へ',
           }),
-          mkAc(10.01, 0.50, 'w', 'r3c', {
-            cap: '2.2kW (6畳)', source: '標準品（三菱 6帖）', status: 'keep', len: 2.5,
+          mkAc(7.80, 0.0, 's', 'r3c', {
+            cap: '2.2kW (6畳)', source: '標準品（三菱 6帖）', status: 'keep', len: 2.6,
             outdoor: [10.42, 0.72],
-            note: '東壁配置（枕に風が落ちやすい）',
+            note: '図面位置（北壁・標準品）。室外機は1F東側（二段置架台OP対応可）',
           }),
         ],
         outlets: [
-          mkOut('o',      1.38, 0.00, 'n', 'r3a', { height: 250,  label: '北壁 2口' }),
-          mkOut('ac_out', 3.45, 0.00, 'n', 'r3a', { height: 2000, label: '洋室A AC電源' }),
-          mkOut('o',      3.64, 1.43, 'e', 'r3a', { height: 250,  label: '東壁 2口' }),
-          mkOut('tv',     3.64, 1.82, 'e', 'r3a', { height: 250,  label: 'TV端子＋2口' }),
-          mkOut('lan',    3.64, 2.12, 'e', 'r3a', { height: 250,  label: 'LAN子' }),
-          mkOut('o',      1.35, 4.40, 's', 'r3a', { height: 250,  label: '南壁 2口' }),
-          mkOut('ac_out', 7.05, 0.00, 'n', 'r3b', { height: 2000, label: '洋室B AC電源' }),
-          mkOut('o',      7.28, 0.45, 'e', 'r3b', { height: 250,  label: '東壁 2口' }),
-          mkOut('tv',     6.96, 2.58, 's', 'r3b', { height: 250,  label: 'TV端子＋2口' }),
-          mkOut('tv',     8.69, 0.00, 'n', 'r3c', { height: 250,  label: 'TV端子＋2口' }),
-          mkOut('ac_out', 10.01, 0.18, 'e', 'r3c', { height: 2000, label: '洋室C AC電源' }),
-          mkOut('o',      7.28, 1.49, 'w', 'r3c', { height: 250,  label: '西壁 2口' }),
+          mkOut('o',      1.40, 0.00, 'n', 'r3a', { height: 250,  label: '北壁 2口（3階廊下分）' }),
+          mkOut('tv',     2.31, 0.00, 'n', 'r3a', { height: 250,  label: 'TV端子＋2口', note: '西壁から1,400mm' }),
+          mkOut('lan',    2.56, 0.00, 'n', 'r3a', { height: 250,  label: 'LAN子' }),
+          mkOut('o',      0.00, 2.42, 'w', 'r3a', { height: 250,  label: '西壁 2口（枕元）' }),
+          mkOut('o',      0.42, 4.40, 's', 'r3a', { height: 250,  label: '南壁 2口' }),
+          mkOut('o',      3.64, 2.38, 'e', 'r3a', { height: 250,  label: '東壁 2口' }),
+          mkOut('o',      1.82, 3.92, 'w', 'clA', { height: 250,  label: '収納(大) 2口' }),
+          mkOut('tv',     6.72, 0.00, 'n', 'r3b', { height: 250,  label: 'TV端子＋2口' }),
+          mkOut('o',      7.28, 2.18, 'e', 'r3b', { height: 250,  label: '東壁 2口' }),
+          mkOut('o',      4.62, 2.58, 's', 'r3b', { height: 250,  label: '南壁 2口' }),
+          mkOut('tv',     7.42, 0.00, 'n', 'r3c', { height: 250,  label: 'TV端子＋2口' }),
+          mkOut('o',     10.01, 0.65, 'e', 'r3c', { height: 250,  label: '東壁 2口（枕元）' }),
+          mkOut('o',      7.28, 2.38, 'w', 'r3c', { height: 250,  label: '西壁 2口' }),
         ],
       },
     };
@@ -615,9 +622,8 @@
           mkOut('lan',    6.66, 0.00, 'n', 'storeS', { height: 900,  status: 'move', label: '机上 LAN (250→900)' }),
           mkOut('o',      6.98, 0.00, 'n', 'storeS', { height: 900,  status: 'move', label: '机上 2口 (250→900)' }),
           mkOut('o',      6.78, 1.78, 's', 'storeS', { height: 250,  status: 'new',  label: 'ブース足元 2口（扇風機等）' }),
-          mkOut('o',      7.28, 4.05, 'w', 'r1',     { height: 250,  status: 'move', label: 'ピアノ裏 2口（南TVより移設）' }),
+          mkOut('o',      7.28, 4.05, 'w', 'r1',     { height: 250,  status: 'move', label: 'ピアノ裏 2口' }),
           mkOut('o',      8.75, 4.40, 's', 'r1',     { height: 600,  status: 'new',  label: '枕元 2口 (FL+600)' }),
-          mkOut('ac_out', 10.01, 0.85, 'e', 'r1',    { height: 2000, status: 'move', label: 'AC専用電源（移設）' }),
           mkOut('o',      4.28, 0.00, 'n', 'h1',     { height: 1150, status: 'keep', label: '玄関カウンター+150' }),
           mkOut('o',      5.52, 1.78, 's', 'scl',    { height: 550,  status: 'keep', label: 'SCL 2口' }),
           mkOut('rc',     5.20, 1.78, 's', 'scl',    { height: 1200, status: 'keep', label: 'IFU / JEMA' }),
@@ -631,48 +637,49 @@
           mkFurn('tvboard',  1.52, 0.24, 0,   { label: 'TVボード' }),
           mkFurn('lowtable', 1.50, 1.50, 0,   { label: 'ローテーブル' }),
           mkFurn('sofa',     1.50, 2.58, 180, { w: 1.80, label: 'ソファ W1.8' }),
-          mkFurn('dining',   3.82, 2.15, 0,   { label: 'ダイニング' }),
-          mkFurn('chair',    3.47, 1.53, 0),
-          mkFurn('chair',    4.17, 1.53, 0),
-          mkFurn('chair',    3.47, 2.77, 180),
-          mkFurn('chair',    4.17, 2.77, 180),
+          mkFurn('dining',   3.72, 2.15, 0,   { label: 'ダイニング' }),
+          mkFurn('chair',    3.37, 1.53, 0),
+          mkFurn('chair',    4.07, 1.53, 0),
+          mkFurn('chair',    3.37, 2.77, 180),
+          mkFurn('chair',    4.07, 2.77, 180),
           mkFurn('desk',     2.73, 4.09, 180, { w: 1.78, d: 0.58, label: 'カウンター W1.8×D0.6' }),
           mkFurn('chair',    2.30, 3.52, 0),
           mkFurn('chair',    3.16, 3.52, 0),
         ],
         aircons: [
-          mkAc(0.0, 0.58, 'e', 'ldk', {
+          mkAc(0.0, 0.62, 'e', 'ldk', {
             cap: '5.6kW (18畳・200V)', voltage: '200V', source: '施主持込', status: 'keep', len: 3.6,
-            outdoor: [-0.42, 0.58],
+            outdoor: [1.25, -0.35],
             note: '現状維持。西→東の長手方向に送風',
           }),
         ],
         outlets: [
-          mkOut('ac_out', 0.00, 0.28, 'w', 'ldk',   { height: 2000, status: 'keep', label: 'LDK AC 200V' }),
-          mkOut('o',      0.00, 0.90, 'w', 'ldk',   { height: 250,  status: 'keep', label: '西壁 2口' }),
+          mkOut('o',      0.00, 0.88, 'w', 'ldk',   { height: 250,  status: 'keep', label: '西壁 2口' }),
           mkOut('o',      0.00, 3.40, 'w', 'ldk',   { height: 250,  status: 'new',  label: 'ソファ横 2口' }),
-          mkOut('tv',     1.52, 0.00, 'n', 'ldk',   { height: 250,  status: 'keep', label: 'TV端子＋2口' }),
-          mkOut('o',      1.96, 0.00, 'n', 'ldk',   { height: 250,  status: 'new',  label: 'TV横 2口増設' }),
+          mkOut('tv',     1.52, 0.00, 'n', 'ldk',   { height: 250,  status: 'keep', label: 'TV端子＋4口' }),
           mkOut('lan',    2.24, 0.00, 'n', 'ldk',   { height: 250,  status: 'new',  label: 'TV横 LAN' }),
-          mkOut('o',      3.32, 0.65, 's', 'ldk',   { height: 250,  status: 'keep', label: '収納小 2口' }),
-          mkOut('lan',    3.52, 0.65, 's', 'ldk',   { height: 250,  status: 'keep', label: 'LAN親・外16・分16' }),
-          mkOut('e',      4.28, 0.00, 'n', 'ldk',   { height: 1900, status: 'keep', label: '冷蔵庫 専・E' }),
+          mkOut('o',      3.38, 0.00, 'n', 'ldk',   { height: 250,  status: 'keep', label: '収納小 北壁 2口' }),
+          mkOut('lan',    3.59, 0.30, 'e', 'ldk',   { height: 1100, status: 'keep', label: 'LAN親・外16・分16 (H1100)' }),
+          mkOut('o',      3.59, 0.54, 'e', 'ldk',   { height: 1100, status: 'keep', label: '収納小 東壁 2口 (H1100)' }),
+          mkOut('e',      4.28, 0.00, 'n', 'ldk',   { height: 1900, status: 'keep', label: '冷蔵庫 E' }),
           mkOut('sp',     4.79, 0.00, 'n', 'ldk',   { height: 1100, status: 'keep', label: '家電収納 専' }),
           mkOut('sp',     5.30, 0.00, 'n', 'ldk',   { height: 1100, status: 'keep', label: 'レンジ 専・E' }),
-          mkOut('o',      5.76, 0.00, 'n', 'ldk',   { height: 1100, status: 'keep', label: 'カップボード 2口' }),
-          mkOut('sp',     4.645, 2.05, 'w', 'ldk',  { height: 700,  status: 'new',  label: 'キッチン西側板 専（ホットプレート）' }),
+          mkOut('e',      5.85, 0.00, 'n', 'ldk',   { height: 1100, status: 'keep', label: 'カップボード E（レンジ合わせ）' }),
+          mkOut('floor',  4.52, 2.04, 'free', 'ldk', { height: 0,   status: 'keep', label: 'アップコンセント（防気カバー）' }),
+          mkOut('o',      0.55, 4.40, 's', 'cl2',   { height: 250,  status: 'keep', label: '収納(大) 2口' }),
           mkOut('o',      2.25, 4.40, 's', 'ldk',   { height: 900,  status: 'move', label: 'カウンター上 2口 (250→900)' }),
           mkOut('lan',    2.73, 4.40, 's', 'ldk',   { height: 900,  status: 'new',  label: 'カウンター LAN' }),
           mkOut('o',      3.20, 4.40, 's', 'ldk',   { height: 900,  status: 'new',  label: 'カウンター上 2口' }),
-          mkOut('o',      3.64, 4.15, 'e', 'ldk',   { height: 250,  status: 'keep', label: '階段横 2口' }),
-          mkOut('rc',     5.25, 3.49, 's', 'ldk',   { height: 1300, status: 'keep', label: 'IP親・床暖・給湯' }),
-          mkOut('e',      8.19, 0.68, 'e', 'wc2',   { height: 400,  status: 'keep', label: '2Fトイレ E' }),
+          mkOut('gas',    3.64, 4.00, 'e', 'ldk',   { height: 900,  status: 'keep', label: '階段横 ガスBOX (H900)' }),
+          mkOut('o',      3.64, 4.22, 'e', 'ldk',   { height: 900,  status: 'keep', label: '階段横 2口 (H900)' }),
+          mkOut('rc',     5.15, 3.49, 's', 'ldk',   { height: 1300, status: 'keep', label: 'IP親・床暖' }),
+          mkOut('rc',     7.28, 0.85, 'e', 'ldk',   { height: 1300, status: 'keep', label: '給湯' }),
+          mkOut('e',      7.45, 0.00, 'n', 'wc2',   { height: 400,  status: 'keep', label: '2Fトイレ E' }),
           mkOut('o',      7.75, 4.40, 's', 'hall2', { height: 700,  status: 'keep', label: '洗面台電源' }),
-          mkOut('e',      10.01, 2.04, 'e', 'wash', { height: 1100, status: 'keep', label: '洗濯機 E' }),
-          mkOut('sp',     10.01, 2.34, 'e', 'wash', { height: 1550, status: 'keep', label: '乾太くん 専・E' }),
-          mkOut('gas',    10.01, 2.60, 'e', 'wash', { height: 1380, status: 'keep', label: '乾太くん ガスBOX' }),
-          mkOut('o',      8.95, 4.40, 's', 'wash',  { height: 1000, status: 'keep', label: '洗面所 2口' }),
-          mkOut('rc',     8.19, 2.02, 'w', 'wash',  { height: 1300, status: 'keep', label: '浴室乾燥・給湯' }),
+          mkOut('rc',     8.19, 2.02, 'w', 'wash',  { height: 1300, status: 'keep', label: '浴室乾燥（ガス浴）' }),
+          mkOut('sp',     9.48, 1.82, 'n', 'wash',  { height: 1100, status: 'keep', label: '洗濯機 専・E' }),
+          mkOut('gas',   10.01, 2.45, 'e', 'wash',  { height: 1550, status: 'keep', label: '乾太くん用 ガスBOX (H1550)' }),
+          mkOut('e',      8.95, 4.40, 's', 'wash',  { height: 1000, status: 'keep', label: '洗面所 E (H1000)' }),
         ],
       },
       f3: {
@@ -699,36 +706,34 @@
             note: '東壁へ移設。洋室B収納を横貫して北外壁へ',
           }),
           mkAc(6.79, 0.0, 's', 'r3b', {
-            cap: '2.2kW (6畳)', source: '標準品（三菱 6帖）', status: 'keep', len: 2.4,
+            cap: '2.2kW (6畳)', source: '標準品（三菱 6帖）', status: 'move', len: 2.4,
             outdoor: [6.79, -0.35],
-            note: 'ベッド頭真上（標準品に変更）',
+            note: 'ベッド頭真上（北壁へ移設）',
           }),
           mkAc(9.52, 0.0, 's', 'r3c', {
             cap: '2.2kW (6畳)', source: '標準品（三菱 6帖）', status: 'move', len: 2.8,
             outdoor: [9.52, -0.35],
-            note: '東壁→北壁（枕真上）へ移設し直撃回避',
+            note: '北壁（枕真上）へ調整',
           }),
         ],
         outlets: [
-          mkOut('o',      1.38, 0.00, 'n', 'r3a', { height: 250,  status: 'keep', label: '北壁 2口' }),
-          mkOut('ac_out', 3.64, 0.16, 'e', 'r3a', { height: 2000, status: 'move', label: '洋室A AC電源（移設）' }),
+          mkOut('o',      1.40, 0.00, 'n', 'r3a', { height: 250,  status: 'keep', label: '北壁 2口（3階廊下分）' }),
           mkOut('o',      3.64, 0.42, 'e', 'r3a', { height: 1200, status: 'new',  label: 'モニター裏 2口' }),
           mkOut('lan',    3.64, 0.68, 'e', 'r3a', { height: 1200, status: 'new',  label: 'モニター裏 LAN' }),
           mkOut('o',      3.64, 1.12, 'e', 'r3a', { height: 250,  status: 'new',  label: '扇風機・トレーナー 2口' }),
           mkOut('o',      3.64, 1.55, 'e', 'r3a', { height: 900,  status: 'move', label: '机上 2口 (250→900)' }),
           mkOut('tv',     3.64, 1.90, 'e', 'r3a', { height: 900,  status: 'move', label: '机上 TV＋2口 (250→900)' }),
           mkOut('lan',    3.64, 2.22, 'e', 'r3a', { height: 900,  status: 'move', label: '机上 LAN (250→900)' }),
-          mkOut('o',      1.30, 4.40, 's', 'r3a', { height: 600,  status: 'move', label: '枕元 2口 (250→600)' }),
+          mkOut('o',      0.42, 4.40, 's', 'r3a', { height: 600,  status: 'move', label: '枕元 2口 (250→600)' }),
+          mkOut('o',      1.82, 3.92, 'w', 'clA', { height: 250,  status: 'keep', label: '収納(大) 2口' }),
           mkOut('o',      5.15, 0.00, 'n', 'r3b', { height: 900,  status: 'new',  label: '窓下机上 2口' }),
           mkOut('lan',    5.45, 0.00, 'n', 'r3b', { height: 900,  status: 'new',  label: '机上 LAN（任意）', optional: true }),
-          mkOut('ac_out', 7.12, 0.00, 'n', 'r3b', { height: 2000, status: 'keep', label: '洋室B AC電源' }),
           mkOut('o',      7.28, 0.45, 'e', 'r3b', { height: 600,  status: 'move', label: '枕元 2口 (250→600)' }),
-          mkOut('tv',     6.96, 2.58, 's', 'r3b', { height: 250,  status: 'keep', label: 'TV端子＋2口' }),
+          mkOut('tv',     6.96, 2.58, 's', 'r3b', { height: 250,  status: 'move', label: 'TV端子＋2口' }),
           mkOut('lan',    7.82, 0.00, 'n', 'r3c', { height: 900,  status: 'new',  label: '机上 LAN（任意）', optional: true }),
           mkOut('tv',     8.16, 0.00, 'n', 'r3c', { height: 900,  status: 'move', label: '机上 TV＋2口 (250→900)' }),
           mkOut('o',      8.78, 0.00, 'n', 'r3c', { height: 600,  status: 'new',  label: '枕元 2口 (FL+600)' }),
-          mkOut('ac_out', 9.86, 0.00, 'n', 'r3c', { height: 2000, status: 'move', label: '洋室C AC電源（移設）' }),
-          mkOut('o',      7.28, 2.55, 'w', 'r3c', { height: 250,  status: 'keep', label: '西壁 2口' }),
+          mkOut('o',      7.28, 2.38, 'w', 'r3c', { height: 250,  status: 'keep', label: '西壁 2口' }),
         ],
       },
     };
@@ -970,7 +975,7 @@
 
     const dirVec = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
 
-    // 1. エアコン気流とベッド枕チェック + 内壁チェック + AC電源チェック
+    // 1. エアコン気流とベッド枕チェック + 内壁チェック
     for (const ac of floorState.aircons) {
       const d = dirVec[ac.dir] || [0, 1];
       const p0 = [ac.x + d[0] * ac.d, ac.z + d[1] * ac.d];
@@ -1028,21 +1033,6 @@
           targetType: 'ac',
           targetId: ac.id,
           text: `${snap.roomLabel}：エアコンが内壁に付いています。配管方式を「横貫」または「先行配管」に変更してルートを確認してください`,
-        });
-      }
-
-      // 近くに AC 専用電源があるか
-      const hasAcOutlet = floorState.outlets.some(o =>
-        o.kind === 'ac_out' && o.status !== 'remove' && Math.hypot(o.x - ac.x, o.z - ac.z) < 1.2
-      );
-      if (!hasAcOutlet) {
-        const roomObj = def.rooms.find(r => r.id === ac.roomId);
-        warnings.push({
-          level: 'info',
-          kind: 'ac-outlet',
-          targetType: 'ac',
-          targetId: ac.id,
-          text: `${roomObj ? roomObj.label : ''}：エアコン付近（1.2m以内）に「エアコン専用電源」がありません`,
         });
       }
     }

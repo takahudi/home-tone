@@ -382,7 +382,7 @@ button { cursor: pointer; }
   flex-shrink: 0;
 }
 .pal-badge.ac { background: #2563eb; }
-.pal-badge.out-special, .pal-badge.out-ac { background: #ea580c; }
+.pal-badge.out-special { background: #ea580c; }
 .pal-badge.out-square { background: #0f766e; }
 .pal-badge.out-diamond { background: #4f46e5; }
 .pal-badge.out-gas { background: #d97706; }
