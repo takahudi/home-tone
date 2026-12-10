@@ -355,6 +355,7 @@ details.in-fl>.colors{margin-top:8px}
           <button type="button" data-view="back">背面（東）</button>
           <button type="button" data-view="bird">鳥瞰</button>
           <button type="button" data-view="gate">門まわり</button>
+          <button type="button" data-view="balc">バルコニー</button>
         </div>
         <label class="check" id="syncWrap" hidden><input type="checkbox" id="sync" checked> 2画面の視点を連動</label>
         <label class="check"><input type="checkbox" id="legendChk" checked> 凡例</label>
@@ -466,6 +467,15 @@ details.in-fl>.colors{margin-top:8px}
         <div class="colors" data-cat="gatePost"></div>
         <p class="note">ガレージ左の道路側に置いています。幅約1m・高さ1.3mの塗り壁の門柱（縦スリット2本・門灯・ガラス表札・インターホン・ポスト口）と、高さ1.18mの角柱3本、白砂利のセットです。</p>
       </section>
+      <section class="sec">
+        <div class="sec-h"><h2>アウターシェード（3階バルコニー）</h2></div>
+        <label class="check"><input type="checkbox" id="shadeChk" checked> アウターシェードを表示する</label>
+        <div class="sub-h"><span>本体色（アルミ形材）</span><span class="cur" id="cur-shadeBody"></span></div>
+        <div class="colors" data-cat="shadeBody"></div>
+        <div class="sub-h"><span>生地色（スタンダード 6色／ライト 3色）</span><span class="cur" id="cur-shadeFabric"></span></div>
+        <div class="colors" data-cat="shadeFabric"></div>
+        <p class="note">YKK AP 洋風すだれ アウターシェード（バルコニー手すり付け）です。本体を3階バルコニーの窓の上枠に取り付け、生地を手すりまで斜めに張って、ボトムバーを手すりフックで留めています。ライトタイプは明るめで光を通しやすい生地です。</p>
+      </section>
     </aside>
   </main>
   <main class="main interior" id="interiorRoot" hidden></main>
@@ -490,7 +500,7 @@ details.in-fl>.colors{margin-top:8px}
     <ol class="steps">
       <li><b>塗る場所を選ぶ</b>「外壁」の <em>3階・バルコニー内・2階・1階・ガレージ</em> から1つタップ。パースの壁を直接タップしても選べます。「バルコニー内」は3階インナーバルコニーの奥の壁と左右の壁です。</li>
       <li><b>外壁材を選ぶ</b>下の一覧から材をタップ。検索欄に<em>品番や色名</em>（例：AH5935、シルク）を入れるか、<em>シリーズ</em>と<em>色の系統</em>で絞り込めます。全部の階を同じ材にするときは「この材を1〜3階すべてに」（バルコニー内は除きます）。縦張りできる柄は「縦張りで表示する」で向きを変えられます。</li>
-      <li><b>窓枠・軒天・屋根・ドア・門柱</b>色の丸をタップ。玄関ドアはYKK AP ヴェナートD30のデザインを選んだあと、そのデザインのカラーから色を選びます。門柱は「門柱を表示する」で出し入れできます。虹色の丸を押すと好きな色を指定できます。屋根は片流れ／寄棟を切り替えられます。</li>
+      <li><b>窓枠・軒天・屋根・ドア・門柱・アウターシェード</b>色の丸をタップ。玄関ドアはYKK AP ヴェナートD30のデザインを選んだあと、そのデザインのカラーから色を選びます。門柱は「門柱を表示する」で出し入れできます。3階バルコニーのアウターシェード（YKK AP 洋風すだれ）は本体色と生地色を選べ、「アウターシェードを表示する」で出し入れできます。虹色の丸を押すと好きな色を指定できます。屋根は片流れ／寄棟を切り替えられます。</li>
       <li><b>2案を比べる</b>「1画面 A」「1画面 B」でどちらか一方を大きく表示・編集できます。「2画面で比較」を押すと A・B が並びます。「編集中」でどちらを変えるか選び、「A の内容を B にコピー」で叩き台を作ると早いです。</li>
       <li><b>見る角度を変える</b>指1本で回転、2本指でズーム・移動。視点ボタンで正面・側面・鳥瞰に切り替え。2画面は視点が連動します。</li>
       <li><b>画像にして残す</b>「画像にする」で材料の一覧付き画像を作成。スマホは画像を長押しして保存します。</li>
@@ -612,6 +622,25 @@ const OPTIONS = {
     { id: 'silver', name: 'シルバー', hex: '#a7aaac' },
     { id: 'white', name: 'ホワイト', hex: '#eeeeeb' },
   ],
+  // YKK AP 洋風すだれ アウターシェード（バルコニー手すり付け）
+  shadeBody: [
+    { id: 'B1', name: 'ブラウン〈B1〉', hex: '#4b3d33' },
+    { id: 'B7', name: 'カームブラック〈B7〉', hex: '#222427' },
+    { id: 'H2', name: 'プラチナステン〈H2〉', hex: '#b5b6b2', metal: true },
+    { id: 'S1', name: 'ピュアシルバー〈S1〉', hex: '#cfd2d5', metal: true },
+    { id: 'YW', name: 'ホワイト〈YW〉', hex: '#f1f1ef' },
+  ],
+  shadeFabric: [
+    { id: 'RN', name: 'オレンジ〈RN〉（スタンダード）', hex: '#9c562c' },
+    { id: 'GJ', name: 'グレージュ〈GJ〉（スタンダード）', hex: '#8c8276' },
+    { id: 'BL', name: 'ブルー〈BL〉（スタンダード）', hex: '#2f415e' },
+    { id: 'YS', name: 'グレイ〈YS〉（スタンダード）', hex: '#63686d' },
+    { id: 'BR', name: 'ブラウン〈BR〉（スタンダード）', hex: '#403a37' },
+    { id: 'GR', name: 'グリーン〈GR〉（スタンダード）', hex: '#245640' },
+    { id: 'CR', name: 'クリーム〈CR〉（ライト）', hex: '#eae3c9', light: true },
+    { id: 'BE', name: 'ベージュ〈BE〉（ライト）', hex: '#d5c7ab', light: true },
+    { id: 'LG', name: 'ライトグレイ〈LG〉（ライト）', hex: '#d4d5d8', light: true },
+  ],
   door: [
     { id: 'wood-natural', name: '木目 ナチュラル', wood: 'wood-natural' },
     { id: 'wood-walnut', name: '木目 ウォールナット', wood: 'wood-walnut' },
@@ -641,7 +670,7 @@ const doorLabel = p => `YKK AP ヴェナートD30 ${p.d.id} ${p.code}：${p.name
 const DT = { w: 120, h: 291, cols: 20 };
 const doorSprite = (i, w) => `background-image:url(ykk/doors.jpg);background-repeat:no-repeat;background-size:${w * DT.cols}px auto;background-position:-${(i % DT.cols) * w}px -${Math.floor(i / DT.cols) * w * DT.h / DT.w}px`;
 const SOFFIT_ALIAS = { 'wood-natural': 'YL251', 'wood-walnut': 'YL253' }; // 旧・汎用木目からの置き換え
-const CAT_LABEL = { sash: 'サッシ', soffit: '軒天', roof: '屋根', door: 'ドア', gate: '門柱', gatePost: '角柱', fascia: '破風' };
+const CAT_LABEL = { sash: 'サッシ', soffit: '軒天', roof: '屋根', door: 'ドア', gate: '門柱', gatePost: '角柱', fascia: '破風', shadeBody: 'シェード本体', shadeFabric: 'シェード生地' };
 
 /* =========================================================
    テクスチャ生成（1枚 = 1.82m × 0.91m）
@@ -812,6 +841,18 @@ const GEN = {
     }
     return P;
   },
+  fabric() { // 洋風すだれの平織りメッシュ（糸ピッチ 16px、すき間は暗く）
+    const rng = mulberry32(57), P = newPat(), { h, s } = P; P.k = 3;
+    const n1 = fbm(24, 24, 2, rng), C = 16, T = 11, prof = q => Math.sin(Math.PI * (q + 0.5) / T);
+    for (let y = 0; y < TH; y++) for (let x = 0; x < TW; x++) {
+      const i = y * TW + x, qx = x % C, qy = y % C, warp = qx < T, weft = qy < T, top = (Math.floor(x / C) + Math.floor(y / C)) % 2;
+      const nz = (n1[i] - 0.5) * 0.3;
+      if (warp && weft) { h[i] = 0.55 + 0.45 * (top ? prof(qx) : prof(qy)); s[i] = 0.15 + nz; }
+      else if (warp || weft) { h[i] = 0.1 + 0.35 * (warp ? prof(qx) : prof(qy)); s[i] = -0.1 + nz; }
+      else { h[i] = 0; s[i] = -0.9; }
+    }
+    return P;
+  },
 };
 const PAT = {};
 const pat = k => PAT[k] || (PAT[k] = GEN[k]());
@@ -935,6 +976,11 @@ async function drawSwatch(g, p, dx, dy, dw, dh) {
 }
 let ROOF_TEX = null;
 const roofTex = () => ROOF_TEX || (ROOF_TEX = toTex(colorize(pat('roof'), { colors: ['#e9e9e9'], v: 0.35 }), true));
+// シェード生地：1枚 = 0.2m × 0.1m（糸ピッチ約3mm）で細かく敷き詰める
+const fineTex = t => { t.repeat.set(5, 10); return t; };
+let SHADE_MAP = null, SHADE_NORM = null;
+const shadeTex = () => SHADE_MAP || (SHADE_MAP = fineTex(toTex(colorize(pat('fabric'), { colors: ['#f2f2f2'], v: 0.14 }), true)));
+const shadeNorm = () => SHADE_NORM || (SHADE_NORM = fineTex(toTex(normalCanvas(pat('fabric')), false)));
 
 function makeSky() {
   const c = mkCanvas(2048, 1024), g = c.getContext('2d');
@@ -1130,7 +1176,24 @@ function buildHouse(roofType) {
   const FW = FACES.W;
   for (const u of [0.14, 1.04, 1.94]) boxF(B, 'sash', FW, u, 7.1, 0.05, 0.04, 0.36, 0.04);
   for (const y of [7.0, 7.08, 7.17]) boxF(B, 'sash', FW, 1.04, y, 0.04, 1.84, 0.03, 0.02);
-  boxF(B, 'sash', FW, 1.04, 7.27, 0.05, 1.9, 0.04, 0.06);
+  const railY = 7.27;
+  boxF(B, 'sash', FW, 1.04, railY, 0.05, 1.9, 0.04, 0.06);
+  // YKK AP アウターシェード（バルコニー手すり付け）：本体は窓の上枠、生地は手すりの笠木まで斜めに張る
+  const sw = rwin.u1 - rwin.u0, xc = (rwin.u0 + rwin.u1) / 2;
+  const SH = { x0: rwin.u0, x1: rwin.u1, xc, yTop: rwin.y1 + 0.01, zTop: -0.835, yBot: railY + 0.042, zBot: -0.045 };
+  B('shadeBody').box(v(SH.xc, rwin.y1 + 0.05, -0.865), X, Y, Z, sw + 0.06, 0.092, 0.09);                         // ケース
+  B('shadeBody').box(v(SH.xc, rwin.y1 + 0.09, -0.86), X, Y, Z, sw + 0.08, 0.022, 0.1);                           // 上部の水切り
+  for (const x of [rwin.u0 - 0.0325, rwin.u1 + 0.0325]) B('shadeBody').box(v(x, rwin.y1 + 0.052, -0.862), X, Y, Z, 0.015, 0.096, 0.096); // キャップ
+  for (const x of [rwin.u0 - 0.02, rwin.u1 + 0.02]) B('shadeBracket').box(v(x, rwin.y1 - 0.005, -0.895), X, Y, Z, 0.022, 0.045, 0.04); // 本体ブラケット
+  const Vs = v(0, SH.yBot - SH.yTop, SH.zBot - SH.zTop).normalize(), Ns = v(0, Vs.z, -Vs.y), Vup = Vs.clone().negate();
+  const ft = v(SH.x0, SH.yTop, SH.zTop);
+  B('shadeFabric').quad(ft, v(SH.x1, SH.yTop, SH.zTop), v(SH.x1, SH.yBot, SH.zBot), v(SH.x0, SH.yBot, SH.zBot), Ns, X, Vup, ft);
+  B('shadeBody').box(v(SH.xc, SH.yBot, SH.zBot), X, Vs, Ns, sw + 0.02, 0.032, 0.018);                            // ボトムバー
+  for (const x of [rwin.u0 + 0.06, rwin.u1 - 0.06]) {                                                            // 手すりフック
+    B('shadeBracket').box(v(x, railY + 0.015, -0.014), X, Y, Z, 0.024, 0.042, 0.012);
+    B('shadeBracket').box(v(x, railY + 0.015, -0.086), X, Y, Z, 0.024, 0.042, 0.012);
+    B('shadeBracket').box(v(x, railY + 0.032, -0.05), X, Y, Z, 0.024, 0.012, 0.084);
+  }
   // インナーガレージ
   const G = GAR;
   const GBK = { o: v(0, 0, G.z1), U: X, N: Z };
@@ -1183,8 +1246,8 @@ function buildHouse(roofType) {
 const STORE_KEY = 'kmew-facade-sim-v1';
 const DEFAULT = {
   mode: 'single', edit: 'A', zone: 'f3', sync: true, roofType: 'mono', legend: true, light: 'warm', filter: 'all', fam: 'all', doorTaste: 'all',
-  A: { vert: {}, balc: 'AH5935U', f3: 'AH5935U', f2: 'AH5935U', f1: 'AH5935U', garage: 'AH5933U', sash: 'black', soffit: 'YL251', roof: 'black', fascia: 'match', door: 'wood-natural', doorDesign: 'N07N', doorColor: 'PR', gate: 'charcoal', gatePost: 'wood-walnut', gateOn: true },
-  B: { vert: {}, balc: 'NH5912', f3: 'AH5933U', f2: 'AH5935U', f1: 'AH5935U', garage: 'NH5912', sash: 'black', soffit: 'black', roof: 'black', fascia: 'match', door: 'black', doorDesign: 'C10N', doorColor: 'K5', gate: 'charcoal', gatePost: 'wood-walnut', gateOn: true },
+  A: { vert: {}, balc: 'AH5935U', f3: 'AH5935U', f2: 'AH5935U', f1: 'AH5935U', garage: 'AH5933U', sash: 'black', soffit: 'YL251', roof: 'black', fascia: 'match', door: 'wood-natural', doorDesign: 'N07N', doorColor: 'PR', gate: 'charcoal', gatePost: 'wood-walnut', gateOn: true, shadeOn: true, shadeBody: 'B7', shadeFabric: 'GJ' },
+  B: { vert: {}, balc: 'NH5912', f3: 'AH5933U', f2: 'AH5935U', f1: 'AH5935U', garage: 'NH5912', sash: 'black', soffit: 'black', roof: 'black', fascia: 'match', door: 'black', doorDesign: 'C10N', doorColor: 'K5', gate: 'charcoal', gatePost: 'wood-walnut', gateOn: true, shadeOn: true, shadeBody: 'H2', shadeFabric: 'RN' },
 };
 let userProducts = [];
 let S = structuredClone(DEFAULT);
@@ -1237,6 +1300,7 @@ const VIEWS = {
   back:  { pos: [W / 2 - 7, 2.2, -D - 15], tgt: [W / 2, 4.6, -D / 2 - 1], need: 0.95 },
   bird:  { pos: [17, 17, 13], tgt: [W / 2, 3.4, -D / 2 + 1], need: 1.25 },
   gate:  { pos: [0.1, 1.45, 5.6], tgt: [0.85, 0.85, 1.2], need: 1.0 },
+  balc:  { pos: [1.8, 7.95, 4.5], tgt: [1.04, 7.65, -0.45], need: 1.0 },
 };
 
 function makeMats() {
@@ -1256,6 +1320,9 @@ function makeMats() {
     gateBed: std({ color: '#e4e1da', roughness: 1 }),
     gatePost: std({ roughness: 0.6 }),
     gateGlass: std({ color: '#cfe0dc', roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.55 }),
+    shadeBody: std({ roughness: 0.42, metalness: 0.35 }),
+    shadeBracket: std({ color: '#9ca0a3', roughness: 0.38, metalness: 0.65 }),
+    shadeFabric: std({ roughness: 0.92, metalness: 0, side: THREE.DoubleSide, transparent: true, opacity: 0.92 }),
   };
   m.trim2 = m.sash; m.trim3 = m.sash;
   for (const k of [...ZONE_KEYS, 'door']) m[k].normalScale = new THREE.Vector2(1, 1);
@@ -1436,17 +1503,22 @@ class Viewer {
     else { M.gatePost.map = null; M.gatePost.normalMap = null; M.gatePost.color.set(gp.hex); }
     M.gatePost.metalness = gp.id === 'silver' ? 0.6 : 0.1; M.gatePost.needsUpdate = true;
     for (const m of this.house.children) if (/^gate/.test(m.userData.key)) m.visible = st.gateOn !== false;
+    const sb = opt('shadeBody', st.shadeBody), sf = opt('shadeFabric', st.shadeFabric);
+    M.shadeBody.color.set(sb.hex); M.shadeBody.metalness = sb.metal ? 0.55 : 0.35;
+    M.shadeFabric.map = shadeTex(); M.shadeFabric.normalMap = shadeNorm(); M.shadeFabric.color.set(sf.hex);
+    M.shadeFabric.opacity = sf.light ? 0.86 : 0.93; M.shadeFabric.needsUpdate = true;
+    for (const m of this.house.children) if (/^shade/.test(m.userData.key)) m.visible = st.shadeOn !== false;
     this.dirty = true;
   }
   pick(e) {
     const rc = this.el.getBoundingClientRect();
     const ndc = new THREE.Vector2(((e.clientX - rc.left) / rc.width) * 2 - 1, -((e.clientY - rc.top) / rc.height) * 2 + 1);
     const ray = new THREE.Raycaster(); ray.setFromCamera(ndc, this.cam);
-    const hit = ray.intersectObjects(this.house.children, false)[0];
+    const hit = ray.intersectObjects(this.house.children, false).find(h => h.object.visible);
     if (S.mode === 'compare' && S.edit !== this.side) { S.edit = this.side; refreshUI(); }
     if (!hit) return;
     const k = hit.object.userData.key;
-    const map = { f1: 'f1', f2: 'f2', f3: 'f3', garage: 'garage', balc: 'balc', sash: 'sash', trim2: 'sash', trim3: 'sash', glass: 'sash', soffit: 'soffit', roof: 'roof', fascia: 'fascia', ridge: 'roof', door: 'door', handle: 'door', gate: 'gate', gateMetal: 'gate', gateDark: 'gate', gateBed: 'gate', gateGlass: 'gate', gatePost: 'gatePost' };
+    const map = { f1: 'f1', f2: 'f2', f3: 'f3', garage: 'garage', balc: 'balc', sash: 'sash', trim2: 'sash', trim3: 'sash', glass: 'sash', soffit: 'soffit', roof: 'roof', fascia: 'fascia', ridge: 'roof', door: 'door', handle: 'door', gate: 'gate', gateMetal: 'gate', gateDark: 'gate', gateBed: 'gate', gateGlass: 'gate', gatePost: 'gatePost', shadeBody: 'shadeBody', shadeBracket: 'shadeBody', shadeFabric: 'shadeFabric' };
     const target = map[k]; if (!target) return;
     if (ZONES.some(z => z[0] === target)) { S.zone = target; refreshUI(); focusSection(document.getElementById('secWall')); }
     else focusSection(document.querySelector(`.colors[data-cat="${target}"]`).closest('.sec'));
@@ -1537,12 +1609,13 @@ function renderColors() {
     $('#cur-' + cat).textContent = opt(cat, val).name;
   }
 }
+const legendCats = st => ['sash', 'soffit', 'roof', 'fascia', ...(st.gateOn !== false ? ['gate', 'gatePost'] : []), ...(st.shadeOn !== false ? ['shadeBody', 'shadeFabric'] : [])];
 function renderLegend(side) {
   const st = S[side], el = $('#leg' + side); if (!el) return;
   const rows = ZONES.map(([k, l]) => { const p = wallById(st[k]); return `<div class="row"><span class="k">${l}${st.vert && st.vert[k] && /縦/.test(p.orient || '') ? '（縦）' : ''}</span><span class="sw" style="${swatchStyle(p, 22)}"></span><span class="v">${p.code ? `<span class="code">${esc(p.code)}</span>` : ''}${esc(p.name)}</span></div>`; });
   const ld = doorPick(st);
   rows.push(ld ? `<div class="row"><span class="k">玄関ドア</span><span class="sw" style="${doorSprite(ld.i, 22)};background-position:-${(ld.i % DT.cols) * 22}px -${Math.floor(ld.i / DT.cols) * 22 * DT.h / DT.w + 18}px"></span><span class="v">${esc(doorLabel(ld))}</span></div>` : `<div class="row"><span class="k">玄関ドア</span><span class="sw" style="${chipStyle(opt('door', st.door))}"></span><span class="v">${esc(opt('door', st.door).name)}</span></div>`);
-  for (const cat of ['sash', 'soffit', 'roof', 'fascia', ...(st.gateOn !== false ? ['gate', 'gatePost'] : [])]) { const o = opt(cat, st[cat]); rows.push(`<div class="row"><span class="k">${CAT_LABEL[cat]}</span><span class="sw" style="${chipStyle(o)}"></span><span class="v">${esc(o.name)}</span></div>`); }
+  for (const cat of legendCats(st)) { const o = opt(cat, st[cat]); rows.push(`<div class="row"><span class="k">${CAT_LABEL[cat]}</span><span class="sw" style="${chipStyle(o)}"></span><span class="v">${esc(o.name)}</span></div>`); }
   el.innerHTML = rows.join('');
 }
 function renderDoors() {
@@ -1580,6 +1653,7 @@ function refreshUI(full = true) {
   $('#legendChk').checked = S.legend;
   for (const b of document.querySelectorAll('#lightSeg button')) b.setAttribute('aria-pressed', b.dataset.light === lightOf(S.light).id);
   $('#gateChk').checked = cur().gateOn !== false;
+  $('#shadeChk').checked = cur().shadeOn !== false;
   $('#stage').classList.toggle('compare', cmp);
   $('#stage').classList.toggle('no-legend', !S.legend);
   $('#pA').hidden = !cmp && S.edit !== 'A'; // 1画面では編集中のプランだけを表示
@@ -1696,6 +1770,7 @@ function bindUI() {
   $('#appMode').addEventListener('click', e => { const b = e.target.closest('[data-app]'); if (b) setAppMode(b.dataset.app); });
   window.addEventListener('hashchange', () => setAppMode(location.hash === '#interior' ? 'interior' : 'exterior', true));
   $('#gateChk').addEventListener('change', e => setState(st => { st.gateOn = e.target.checked; }));
+  $('#shadeChk').addEventListener('change', e => setState(st => { st.shadeOn = e.target.checked; }));
   $('#helpBtn').addEventListener('click', () => { $('#help').hidden = false; $('#closeHelp').focus(); });
   $('#closeHelp').addEventListener('click', () => { $('#help').hidden = true; $('#helpBtn').focus(); });
   $('#help').addEventListener('click', e => { if (e.target.id === 'help') $('#help').hidden = true; });
@@ -1754,7 +1829,14 @@ async function snapshot() {
   });
   const sc = Math.min(window.devicePixelRatio || 1, 2);
   const gap = Math.round(14 * sc), head = Math.round(54 * sc), lineH = Math.round(22 * sc);
-  const legH = lineH * (ZONES.length + 7) + gap * 2;
+  const rowsOf = st => {
+    const rows = ZONES.map(([k, l]) => { const p = wallById(st[k]); return [l, prodLabel(p) + (p.price ? `（${p.price.toLocaleString()}円/枚）` : ''), p, null]; });
+    { const sd = doorPick(st), o = opt('door', st.door); rows.push(['玄関ドア', sd ? doorLabel(sd) : o.name, sd ? { door: sd } : (o.wood ? wallById(o.wood) : null), o.hex]); }
+    for (const cat of legendCats(st)) { const o = opt(cat, st[cat]); rows.push([CAT_LABEL[cat], o.name, o.img ? { img: o.img } : o.wood ? wallById(o.wood) : null, o.hex]); }
+    return rows;
+  };
+  const legends = sides.map(s => rowsOf(S[s]));
+  const legH = lineH * Math.max(...legends.map(r => r.length)) + gap * 2;
   const iw = imgs[0].width, ih = imgs[0].height;
   const c = mkCanvas(iw * imgs.length + gap * (imgs.length + 1), head + ih + legH + gap), g = c.getContext('2d');
   g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height);
@@ -1762,23 +1844,20 @@ async function snapshot() {
   g.fillText(`外壁カラーシミュレーション（プランNo.5）${sides.length > 1 ? '' : `　プラン${sides[0]}`}`, gap, head / 2);
   for (let i = 0; i < imgs.length; i++) {
     const im = imgs[i];
-    const x = gap + i * (iw + gap), side = sides[i], st = S[side];
+    const x = gap + i * (iw + gap), side = sides[i];
     g.drawImage(im, x, head, iw, ih);
     if (sides.length > 1) {
       g.fillStyle = side === 'A' ? '#275c7c' : '#9a4f24'; g.beginPath(); g.arc(x + 22 * sc, head + 22 * sc, 13 * sc, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#fff'; g.font = `700 ${Math.round(14 * sc)}px sans-serif`; g.textAlign = 'center'; g.fillText(side, x + 22 * sc, head + 22 * sc); g.textAlign = 'left';
     }
     let y = head + ih + gap + lineH / 2;
-    const rows = ZONES.map(([k, l]) => { const p = wallById(st[k]); return [l, prodLabel(p) + (p.price ? `（${p.price.toLocaleString()}円/枚）` : ''), p, null]; });
-    { const sd = doorPick(st), o = opt('door', st.door); rows.push(['玄関ドア', sd ? doorLabel(sd) : o.name, sd ? { door: sd } : (o.wood ? wallById(o.wood) : null), o.hex]); }
-    for (const cat of ['sash', 'soffit', 'roof', 'fascia', ...(st.gateOn !== false ? ['gate', 'gatePost'] : [])]) { const o = opt(cat, st[cat]); rows.push([CAT_LABEL[cat], o.name, o.img ? { img: o.img } : o.wood ? wallById(o.wood) : null, o.hex]); }
-    for (const [l, txt, tp, hex] of rows) {
+    for (const [l, txt, tp, hex] of legends[i]) {
       g.fillStyle = '#5f696d'; g.font = `500 ${Math.round(12 * sc)}px "Zen Kaku Gothic New", sans-serif`; g.fillText(l, x, y);
-      const sx = x + 64 * sc, sw = 26 * sc, sh = 16 * sc;
+      const sx = x + 76 * sc, sw = 26 * sc, sh = 16 * sc;
       if (tp) await drawSwatch(g, tp, sx, y - sh / 2, sw, sh); else { g.fillStyle = hex; g.fillRect(sx, y - sh / 2, sw, sh); }
       g.strokeStyle = 'rgba(0,0,0,.2)'; g.lineWidth = 1; g.strokeRect(sx, y - sh / 2, sw, sh);
       g.fillStyle = '#1b2023'; g.font = `500 ${Math.round(12.5 * sc)}px "Zen Kaku Gothic New", sans-serif`;
-      let t = txt; const maxW = iw - 100 * sc; while (g.measureText(t).width > maxW && t.length > 2) t = t.slice(0, -2) + '…';
+      let t = txt; const maxW = iw - 112 * sc; while (g.measureText(t).width > maxW && t.length > 2) t = t.slice(0, -2) + '…';
       g.fillText(t, sx + sw + 8 * sc, y); y += lineH;
     }
   }
